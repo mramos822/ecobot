@@ -1,0 +1,12 @@
+name: "Problema o abuso / Bug or abuse"
+description: "El bot falla o alguien lo usa mal / The bot fails or is being misused"
+labels: ["problema"]
+body:
+  - type: markdown
+    attributes:
+      value: "**Este reporte es público. No incluyas datos personales.** / **This report is public. Do not include personal data.**"
+  - type: textarea
+    attributes:
+      label: "¿Qué pasó? / What happened?"
+    validations:
+      required: true

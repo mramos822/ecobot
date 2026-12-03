@@ -1,0 +1,12 @@
+name: "Retirar una voz / Remove a voice"
+description: "Pedir que se retire una voz / Ask for a voice to be removed"
+labels: ["voz"]
+body:
+  - type: markdown
+    attributes:
+      value: "**Este reporte es público. No incluyas datos personales.** / **This report is public. Do not include personal data.**"
+  - type: textarea
+    attributes:
+      label: "¿Qué voz y por qué? / Which voice and why?"
+    validations:
+      required: true

@@ -1,0 +1,12 @@
+name: "Mis datos / My data"
+description: "Consultar o borrar datos / Ask about or delete data"
+labels: ["datos"]
+body:
+  - type: markdown
+    attributes:
+      value: "**Este reporte es público. No incluyas datos personales.** / **This report is public. Do not include personal data.**"
+  - type: textarea
+    attributes:
+      label: "¿Qué necesitas? No escribas tu ID aquí / What do you need? Do not post your ID here"
+    validations:
+      required: true
