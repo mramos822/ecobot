@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>TTSvoices</title>
+<style>
+body{margin:0;background:#111214;color:#dbdee1;font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:720px;margin:0 auto;padding:24px 20px 64px}
+nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+h1,h2{color:#fff;line-height:1.25}h2{margin-top:32px;font-size:1.2rem}
+a{color:#8ea1ff;overflow-wrap:anywhere}
+code{background:#2b2d31;padding:2px 5px;border-radius:4px}
+button{background:#2b2d31;color:#dbdee1;border:0;padding:6px 12px;cursor:pointer;font:inherit}
+button:first-child{border-radius:8px 0 0 8px}button:last-child{border-radius:0 8px 8px 0}
+button[aria-pressed=true]{background:#5865f2;color:#fff}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="./">TTSvoices</a><span><button data-l="es" aria-pressed="true">Español</button><button data-l="en" aria-pressed="false">English</button></span></nav>
+<section lang="es">
+<h1>TTSvoices</h1>
+<ul>
+<li><a href="terminos">Condiciones del Servicio</a></li>
+<li><a href="privacidad">Política de Privacidad</a></li>
+</ul>
+</section>
+<section lang="en" hidden>
+<h1>TTSvoices</h1>
+<ul>
+<li><a href="terminos">Terms of Service</a></li>
+<li><a href="privacidad">Privacy Policy</a></li>
+</ul>
+</section>
+</main>
+<script>
+function set(l){
+  document.documentElement.lang=l;
+  document.querySelectorAll("section").forEach(s=>s.hidden=s.lang!==l);
+  document.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
+  document.title=document.querySelector("section[lang="+l+"] h1").textContent;
+}
+let saved;try{saved=localStorage.getItem("lang")}catch(e){}
+const q=new URLSearchParams(location.search).get("lang");
+const l=[q,saved].find(v=>v==="es"||v==="en")||(navigator.language.startsWith("es")?"es":"en");
+set(l);
+document.querySelectorAll("button").forEach(b=>b.onclick=()=>{set(b.dataset.l);try{localStorage.setItem("lang",b.dataset.l)}catch(e){}});
+</script>
+</body>
+</html>
