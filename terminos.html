@@ -41,8 +41,8 @@ button[aria-pressed=true]{background:#5865f2;color:#fff}
 <h2>Cambios</h2>
 <p>Podemos actualizar estas condiciones. La fecha de arriba indica la versión vigente.</p>
 <h2>Contacto</h2>
-<p>Abre una consulta en <a href="https://github.com/mramos822/ttsvoces-legal/issues">https://github.com/mramos822/ttsvoces-legal/issues</a> (es pública: no incluyas datos personales; si son necesarios, acordaremos un canal privado).</p>
-<p><a href="https://github.com/mramos822/ttsvoces-legal/issues/new/choose">Enviar un reporte →</a></p>
+<p>Usa el <a href="contacto">formulario de contacto</a>. Es privado.</p>
+<p><a href="contacto">Contacto y reportes →</a></p>
 </section>
 <section lang="en" hidden>
 <h1>TTSvoices Terms of Service</h1>
@@ -65,22 +65,22 @@ button[aria-pressed=true]{background:#5865f2;color:#fff}
 <h2>Changes</h2>
 <p>We may update these terms. The date above shows the current version.</p>
 <h2>Contact</h2>
-<p>Open an issue at <a href="https://github.com/mramos822/ttsvoces-legal/issues">https://github.com/mramos822/ttsvoces-legal/issues</a> (it is public: do not include personal data; if any is needed, we will arrange a private channel).</p>
-<p><a href="https://github.com/mramos822/ttsvoces-legal/issues/new/choose">Send a report →</a></p>
+<p>Use the <a href="contacto">contact form</a>. It is private.</p>
+<p><a href="contacto">Contact and reports →</a></p>
 </section>
 </main>
 <script>
 function set(l){
   document.documentElement.lang=l;
   document.querySelectorAll("section").forEach(s=>s.hidden=s.lang!==l);
-  document.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
+  document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
   document.title=document.querySelector("section[lang="+l+"] h1").textContent;
 }
 let saved;try{saved=localStorage.getItem("lang")}catch(e){}
 const q=new URLSearchParams(location.search).get("lang");
 const l=[q,saved].find(v=>v==="es"||v==="en")||(navigator.language.startsWith("es")?"es":"en");
 set(l);
-document.querySelectorAll("button").forEach(b=>b.onclick=()=>{set(b.dataset.l);try{localStorage.setItem("lang",b.dataset.l)}catch(e){}});
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{set(b.dataset.l);try{localStorage.setItem("lang",b.dataset.l)}catch(e){}});
 </script>
 </body>
 </html>

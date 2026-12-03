@@ -26,7 +26,7 @@ button[aria-pressed=true]{background:#5865f2;color:#fff}
 <li><a href="terminos">Condiciones del Servicio</a></li>
 <li><a href="privacidad">Política de Privacidad</a></li>
 </ul>
-<p><a href="https://github.com/mramos822/ttsvoces-legal/issues/new/choose">Enviar un reporte →</a></p>
+<p><a href="contacto">Contacto y reportes →</a></p>
 </section>
 <section lang="en" hidden>
 <h1>TTSvoices</h1>
@@ -34,21 +34,21 @@ button[aria-pressed=true]{background:#5865f2;color:#fff}
 <li><a href="terminos">Terms of Service</a></li>
 <li><a href="privacidad">Privacy Policy</a></li>
 </ul>
-<p><a href="https://github.com/mramos822/ttsvoces-legal/issues/new/choose">Send a report →</a></p>
+<p><a href="contacto">Contact and reports →</a></p>
 </section>
 </main>
 <script>
 function set(l){
   document.documentElement.lang=l;
   document.querySelectorAll("section").forEach(s=>s.hidden=s.lang!==l);
-  document.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
+  document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
   document.title=document.querySelector("section[lang="+l+"] h1").textContent;
 }
 let saved;try{saved=localStorage.getItem("lang")}catch(e){}
 const q=new URLSearchParams(location.search).get("lang");
 const l=[q,saved].find(v=>v==="es"||v==="en")||(navigator.language.startsWith("es")?"es":"en");
 set(l);
-document.querySelectorAll("button").forEach(b=>b.onclick=()=>{set(b.dataset.l);try{localStorage.setItem("lang",b.dataset.l)}catch(e){}});
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{set(b.dataset.l);try{localStorage.setItem("lang",b.dataset.l)}catch(e){}});
 </script>
 </body>
 </html>
