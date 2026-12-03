@@ -1,0 +1,5 @@
+
+# archivos de trabajo: originales y pruebas, no se publican
+avatares/raw/
+avatares/*.json
+avatares/*_test.*

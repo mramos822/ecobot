@@ -389,3 +389,8 @@ textarea:user-invalid { border-color: #ff8a7a; }
 .datos strong { display: block; color: var(--verde); font-size: 1.8rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
 .datos span { color: var(--suave); font-size: .9rem; }
 @media (prefers-reduced-motion: no-preference) { .titular > :nth-child(6) { animation-delay: .5s; } }
+
+img.inicial { object-fit: cover; background: var(--panel); }
+[data-copiar].sonando { outline: 2px solid var(--verde); outline-offset: -2px; }
+[data-copiar].sonando .inicial { animation: pulsar .6s ease-in-out infinite alternate; }
+@keyframes pulsar { from { opacity: 1; } to { opacity: .6; } }

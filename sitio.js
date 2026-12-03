@@ -42,6 +42,20 @@ document.querySelectorAll("form").forEach(f => {
   };
 });
 
+// Audio preview: click a voice card to hear a sample
+let _audio = null;
+function playVoiceSample(voz, btn) {
+  if (_audio) { _audio.pause(); _audio = null; }
+  document.querySelectorAll("[data-voz] [data-copiar]").forEach(
+    b => b.classList.remove("sonando"));
+  const src = "muestras/" + voz + ".mp3";
+  _audio = new Audio(src);
+  btn.classList.add("sonando");
+  _audio.onended = () => { btn.classList.remove("sonando"); _audio = null; };
+  _audio.onerror = () => { btn.classList.remove("sonando"); _audio = null; };
+  _audio.play().catch(() => { btn.classList.remove("sonando"); _audio = null; });
+}
+
 // Biblioteca de voces: buscador y copiar el comando
 document.querySelectorAll(".biblioteca").forEach(caja => {
   const estado = caja.querySelector(".estado");
@@ -56,12 +70,14 @@ document.querySelectorAll(".biblioteca").forEach(caja => {
   };
   caja.querySelectorAll("[data-copiar]").forEach(b => {
     b.onclick = async () => {
+      const voz = b.closest("[data-voz]")?.dataset.voz;
+      if (voz) playVoiceSample(voz, b);
       const comando = b.dataset.copiar;
       try {
         await navigator.clipboard.writeText(comando);
         estado.textContent = b.dataset.aviso + " " + comando.trim();
       } catch (e) {
-        estado.textContent = comando.trim();   // sin permiso: se muestra para copiar a mano
+        estado.textContent = comando.trim();
       }
     };
   });
