@@ -4,51 +4,346 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#070a07">
+<meta name="description" content="EcoBot: bot de Discord que lee tu texto en la llamada con voces generadas con IA.">
 <title>EcoBot</title>
-<style>
-body{margin:0;background:#111214;color:#dbdee1;font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:720px;margin:0 auto;padding:24px 20px 64px}
-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
-h1,h2{color:#fff;line-height:1.25}h2{margin-top:32px;font-size:1.2rem}
-a{color:#8ea1ff;overflow-wrap:anywhere}
-code{background:#2b2d31;padding:2px 5px;border-radius:4px}
-button{background:#2b2d31;color:#dbdee1;border:0;padding:6px 12px;cursor:pointer;font:inherit}
-button:first-child{border-radius:8px 0 0 8px}button:last-child{border-radius:0 8px 8px 0}
-button[aria-pressed=true]{background:#5865f2;color:#fff}
-</style>
+<link rel="icon" href="avatar.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="stylesheet" href="estilos.css">
+<script src="sitio.js" defer></script>
 </head>
 <body>
-<main>
-<nav><a href="./">EcoBot</a><span><button data-l="es" aria-pressed="true">Español</button><button data-l="en" aria-pressed="false">English</button></span></nav>
-<section lang="es">
-<h1>EcoBot</h1>
-<ul>
-<li><a href="terminos">Condiciones del Servicio</a></li>
-<li><a href="privacidad">Política de Privacidad</a></li>
-</ul>
-<p><a href="contacto">Contacto y reportes →</a></p>
-</section>
-<section lang="en" hidden>
-<h1>EcoBot</h1>
-<ul>
-<li><a href="terminos">Terms of Service</a></li>
-<li><a href="privacidad">Privacy Policy</a></li>
-</ul>
-<p><a href="contacto">Contact and reports →</a></p>
-</section>
+<a class="saltar" href="#contenido"><span lang="es">Saltar al contenido</span><span lang="en">Skip to content</span></a>
+<header class="cabecera">
+  <div class="ancho">
+    <a class="marca" href="./"><img src="marca.svg" alt="EcoBot" width="206" height="45"></a>
+    <nav aria-label="EcoBot">
+      <ul class="menu">
+        <li><a href="./" aria-current="page"><span lang="es">Inicio</span><span lang="en">Home</span></a></li>
+        <li><a href="terminos"><span lang="es">Condiciones</span><span lang="en">Terms</span></a></li>
+        <li><a href="privacidad"><span lang="es">Privacidad</span><span lang="en">Privacy</span></a></li>
+        <li><a href="contacto"><span lang="es">Contacto</span><span lang="en">Contact</span></a></li>
+      </ul>
+    </nav>
+    <div class="fin">
+    <div class="idiomas" role="group" aria-label="Idioma / Language">
+      <button type="button" data-l="es" lang="es" aria-pressed="true">ES</button>
+      <button type="button" data-l="en" lang="en" aria-pressed="false">EN</button>
+    </div>
+    <a class="boton chico" href="https://discord.com/oauth2/authorize?client_id=1524567131390218500&amp;scope=bot+applications.commands&amp;permissions=3238976"><span lang="es">Añadir</span><span lang="en">Add bot</span></a>
+    </div>
+  </div>
+</header>
+<main id="contenido" class="inicio">
+  <section lang="es" data-titulo="EcoBot">
+    <div class="banda">
+      <div class="ancho portada">
+        <div class="titular">
+          <p class="chapa">Bot de voces para Discord</p>
+          <h1>Un bot para hacer <em>hablar tu llamada</em></h1>
+          <p class="entradilla">Escribe un mensaje y EcoBot lo dice en el canal de voz, con la voz que elijas.</p>
+          <div class="acciones">
+            <a class="boton grande" href="https://discord.com/oauth2/authorize?client_id=1524567131390218500&amp;scope=bot+applications.commands&amp;permissions=3238976">Añadir a Discord</a>
+            <a class="boton secundario grande" href="#voces-es">Ver las voces</a>
+          </div>
+          <p class="nota">Gratis · Sin instalar nada · Español e inglés</p>
+          <ul class="datos">
+            <li><strong>30+</strong><span>voces</span></li>
+            <li><strong data-servidores>—</strong><span>servidores con EcoBot</span></li>
+            <li><strong>500</strong><span>caracteres como máximo</span></li>
+          </ul>
+        </div>
+        <figure class="discord" data-como="como">
+        <div class="ventana">
+          <div class="d-lateral">
+            <p class="d-servidor">Mi servidor</p>
+            <p class="d-grupo">CANALES DE TEXTO</p>
+            <p class="d-canal"># charla</p>
+            <p class="d-canal"># memes</p>
+            <p class="d-grupo">CANALES DE VOZ</p>
+            <p class="d-canal activo"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>General</p>
+            <ul><li data-persona="Ana"><span class="av a1 " aria-hidden="true">A</span><span>Ana</span></li><li data-persona="Leo"><span class="av a2 " aria-hidden="true">L</span><span>Leo</span></li><li data-persona="Sofi"><span class="av a3 " aria-hidden="true">S</span><span>Sofi</span></li><li data-persona="EcoBot"><img class="av " src="logo-verde.webp" alt=""><span>EcoBot</span></li></ul>
+            <p class="d-conectado">Voz conectada<small>General / Mi servidor</small></p>
+          </div>
+          <div class="d-llamada">
+            <p class="d-titulo"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>General</p>
+            <ul class="mosaicos"><li class="mosaico t-a1" data-persona="Ana"><span class="av a1 grande" aria-hidden="true">A</span><span class="etiqueta">Ana</span></li><li class="mosaico t-a2" data-persona="Leo"><span class="av a2 grande" aria-hidden="true">L</span><span class="etiqueta">Leo</span></li><li class="mosaico t-a3" data-persona="Sofi"><span class="av a3 grande" aria-hidden="true">S</span><span class="etiqueta">Sofi</span></li><li class="mosaico t-bot" data-persona="EcoBot"><img class="av grande" src="logo-verde.webp" alt=""><span class="etiqueta">EcoBot</span></li></ul>
+            <p class="subtitulo" hidden></p>
+            <div class="controles" aria-hidden="true">
+              <span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5" fill="currentColor"/><rect x="17" y="14" width="4" height="6" rx="1.5" fill="currentColor"/></svg></span><span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 14V8M9 11l3-3 3 3"/></svg></span><span class="colgar"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 14c5-5 13-5 18 0l-2.500 3-3.500-2v-2.500c-2-.700-4-.700-6 0V15l-3.500 2z" fill="currentColor"/></svg></span>
+            </div>
+          </div>
+          <div class="d-chat">
+            <p class="d-titulo"># General</p>
+            <div class="mensajes">
+            <div class="msg" data-quien="Ana" data-voz-demo="homero" data-dicho="hola, ¿qué tal?"><span class="av a1 " aria-hidden="true">A</span><div><p class="quien"><b class="c-a1">Ana</b><time>hoy 21:14</time></p><p>!homero hola, ¿qué tal?</p></div></div>
+            <div class="msg" data-quien="Leo" data-voz-demo="jorge" data-dicho="ya llegué, perdón la demora"><span class="av a2 " aria-hidden="true">L</span><div><p class="quien"><b class="c-a2">Leo</b><time>hoy 21:14</time></p><p>!jorge ya llegué, perdón la demora</p></div></div>
+            <div class="msg" data-quien="Sofi"><span class="av a3 " aria-hidden="true">S</span><div><p class="quien"><b class="c-a3">Sofi</b><time>hoy 21:15</time></p><p>!voz pedro</p></div></div>
+            <div class="msg" data-quien="EcoBot"><img class="av " src="logo-verde.webp" alt=""><div><p class="quien"><b class="c-bot">EcoBot</b><span class="app">APP</span><time>hoy 21:15</time></p><p>@Sofi listo: todo lo que escribas se leerá con la voz de <strong>pedro</strong>.</p></div></div>
+            <div class="msg" data-quien="Sofi" data-voz-demo="pedro" data-dicho="buenas noches a todos"><span class="av a3 " aria-hidden="true">S</span><div><p class="quien"><b class="c-a3">Sofi</b><time>hoy 21:16</time></p><p>buenas noches a todos</p></div></div>
+            <div class="msg" data-quien="Ana" data-voz-demo="milei" data-dicho="VAMOS QUE SE PUEDE"><span class="av a1 " aria-hidden="true">A</span><div><p class="quien"><b class="c-a1">Ana</b><time>hoy 21:16</time></p><p>!milei VAMOS QUE SE PUEDE</p></div></div>
+            <div class="msg" data-quien="Leo"><span class="av a2 " aria-hidden="true">L</span><div><p class="quien"><b class="c-a2">Leo</b><time>hoy 21:17</time></p><p>!skip</p></div></div>
+            </div>
+            <p class="escribir" data-reposo="Enviar mensaje a #General">Enviar mensaje a #General</p>
+          </div>
+        </div>
+      </figure>
+      </div>
+    </div>
+    <div class="banda" id="voces-es">
+      <div class="ancho">
+        <h2>Elige tu voz</h2>
+        <p class="sub">Cada voz es un comando. Pulsa una para copiarlo y pégalo en Discord.</p>
+        <div class="panel biblioteca">
+          <div class="barra">
+            <input type="search" class="buscar" placeholder="Buscar voz…" aria-label="Buscar voz…">
+            <p role="status" class="estado"></p>
+          </div>
+          <ul class="voces">
+          <li data-voz="jacinta"><button type="button" class="voz" data-copiar="!jacinta " data-aviso="Copiado:"><span class="inicial" aria-hidden="true">J</span><span><strong>!jacinta</strong><small>Voz con IA</small></span></button></li>
+          <li data-voz="pedro"><button type="button" class="voz" data-copiar="!pedro " data-aviso="Copiado:"><span class="inicial" aria-hidden="true">P</span><span><strong>!pedro</strong><small>Voz con IA</small></span></button></li>
+          <li data-voz="homero"><button type="button" class="voz" data-copiar="!homero " data-aviso="Copiado:"><span class="inicial" aria-hidden="true">H</span><span><strong>!homero</strong><small>Voz con IA</small></span></button></li>
+          <li data-voz="michael"><button type="button" class="voz" data-copiar="!michael " data-aviso="Copiado:"><span class="inicial" aria-hidden="true">M</span><span><strong>!michael</strong><small>Voz con IA</small></span></button></li>
+          <li data-voz="anub"><button type="button" class="voz" data-copiar="!anub " data-aviso="Copiado:"><span class="inicial" aria-hidden="true">A</span><span><strong>!anub</strong><small>Voz con IA</small></span></button></li>
+          <li data-voz="cangrejo"><button type="button" class="voz" data-copiar="!cangrejo " data-aviso="Copiado:"><span class="inicial" aria-hidden="true">C</span><span><strong>!cangrejo</strong><small>Voz con IA</small></span></button></li>
+          <li data-voz="urraquita"><button type="button" class="voz" data-copiar="!urraquita " data-aviso="Copiado:"><span class="inicial" aria-hidden="true">U</span><span><strong>!urraquita</strong><small>Voz con IA</small></span></button></li>
+          <li data-voz="tasha"><button type="button" class="voz" data-copiar="!tasha " data-aviso="Copiado:"><span class="inicial" aria-hidden="true">T</span><span><strong>!tasha</strong><small>Voz con IA</small></span></button></li>
+          <li data-voz="closs"><button type="button" class="voz" data-copiar="!closs " data-aviso="Copiado:"><span class="inicial" aria-hidden="true">C</span><span><strong>!closs</strong><small>Voz con IA</small></span></button></li>
+          <li data-voz="messi"><button type="button" class="voz" data-copiar="!messi " data-aviso="Copiado:"><span class="inicial" aria-hidden="true">M</span><span><strong>!messi</strong><small>Voz con IA</small></span></button></li>
+          <li data-voz="momo"><button type="button" class="voz" data-copiar="!momo " data-aviso="Copiado:"><span class="inicial" aria-hidden="true">M</span><span><strong>!momo</strong><small>Voz con IA</small></span></button></li>
+          <li data-voz="trump"><button type="button" class="voz" data-copiar="!trump " data-aviso="Copiado:"><span class="inicial" aria-hidden="true">T</span><span><strong>!trump</strong><small>Voz con IA</small></span></button></li>
+          <li data-voz="milei"><button type="button" class="voz" data-copiar="!milei " data-aviso="Copiado:"><span class="inicial" aria-hidden="true">M</span><span><strong>!milei</strong><small>Voz con IA</small></span></button></li>
+          <li data-voz="bruno"><button type="button" class="voz" data-copiar="!bruno " data-aviso="Copiado:"><span class="inicial" aria-hidden="true">B</span><span><strong>!bruno</strong><small>Voz con IA</small></span></button></li>
+          <li data-voz="neto"><button type="button" class="voz" data-copiar="!neto " data-aviso="Copiado:"><span class="inicial" aria-hidden="true">N</span><span><strong>!neto</strong><small>Voz con IA</small></span></button></li>
+          <li data-voz="tate"><button type="button" class="voz" data-copiar="!tate " data-aviso="Copiado:"><span class="inicial" aria-hidden="true">T</span><span><strong>!tate</strong><small>Voz con IA</small></span></button></li>
+          <li data-voz="elmo"><button type="button" class="voz" data-copiar="!elmo " data-aviso="Copiado:"><span class="inicial" aria-hidden="true">E</span><span><strong>!elmo</strong><small>Voz con IA</small></span></button></li>
+          <li data-voz="mickey"><button type="button" class="voz" data-copiar="!mickey " data-aviso="Copiado:"><span class="inicial" aria-hidden="true">M</span><span><strong>!mickey</strong><small>Voz con IA</small></span></button></li>
+          <li data-voz="quevedo"><button type="button" class="voz" data-copiar="!quevedo " data-aviso="Copiado:"><span class="inicial" aria-hidden="true">Q</span><span><strong>!quevedo</strong><small>Voz con IA</small></span></button></li>
+          <li data-voz="saiko"><button type="button" class="voz" data-copiar="!saiko " data-aviso="Copiado:"><span class="inicial" aria-hidden="true">S</span><span><strong>!saiko</strong><small>Voz con IA</small></span></button></li>
+          <li data-voz="anuel"><button type="button" class="voz" data-copiar="!anuel " data-aviso="Copiado:"><span class="inicial" aria-hidden="true">A</span><span><strong>!anuel</strong><small>Voz con IA</small></span></button></li>
+          <li data-voz="cobrix"><button type="button" class="voz" data-copiar="!cobrix " data-aviso="Copiado:"><span class="inicial" aria-hidden="true">C</span><span><strong>!cobrix</strong><small>Voz con IA</small></span></button></li>
+          <li data-voz="default"><button type="button" class="voz" data-copiar="!default " data-aviso="Copiado:"><span class="inicial" aria-hidden="true">D</span><span><strong>!default</strong><small>Voz con IA</small></span></button></li>
+          <li data-voz="jorge"><button type="button" class="voz clasica" data-copiar="!jorge " data-aviso="Copiado:"><span class="inicial" aria-hidden="true">J</span><span><strong>!jorge</strong><small>Loquendo</small></span></button></li>
+          <li data-voz="carlos"><button type="button" class="voz clasica" data-copiar="!carlos " data-aviso="Copiado:"><span class="inicial" aria-hidden="true">C</span><span><strong>!carlos</strong><small>Loquendo</small></span></button></li>
+          <li data-voz="carmen"><button type="button" class="voz clasica" data-copiar="!carmen " data-aviso="Copiado:"><span class="inicial" aria-hidden="true">C</span><span><strong>!carmen</strong><small>Loquendo</small></span></button></li>
+          <li data-voz="diego"><button type="button" class="voz clasica" data-copiar="!diego " data-aviso="Copiado:"><span class="inicial" aria-hidden="true">D</span><span><strong>!diego</strong><small>Loquendo</small></span></button></li>
+          <li data-voz="esperanza"><button type="button" class="voz clasica" data-copiar="!esperanza " data-aviso="Copiado:"><span class="inicial" aria-hidden="true">E</span><span><strong>!esperanza</strong><small>Loquendo</small></span></button></li>
+          <li data-voz="juan"><button type="button" class="voz clasica" data-copiar="!juan " data-aviso="Copiado:"><span class="inicial" aria-hidden="true">J</span><span><strong>!juan</strong><small>Loquendo</small></span></button></li>
+          <li data-voz="soledad"><button type="button" class="voz clasica" data-copiar="!soledad " data-aviso="Copiado:"><span class="inicial" aria-hidden="true">S</span><span><strong>!soledad</strong><small>Loquendo</small></span></button></li>
+          <li data-voz="empar"><button type="button" class="voz clasica" data-copiar="!empar " data-aviso="Copiado:"><span class="inicial" aria-hidden="true">E</span><span><strong>!empar</strong><small>Loquendo</small></span></button></li>
+          </ul>
+          <p class="vacio" hidden>No hay ninguna voz con ese nombre.</p>
+        </div>
+      </div>
+    </div>
+    <div class="banda alterna">
+      <div class="ancho">
+        <h2>Funciona en tres pasos</h2>
+        <p class="sub">No hay cuentas ni paneles que configurar.</p>
+        <ol class="pasos">
+        <li><h3>Añade el bot</h3><p>Invítalo a tu servidor de Discord.</p></li>
+        <li><h3>Entra a un canal de voz</h3><p>EcoBot se une solo cuando le pides algo.</p></li>
+        <li><h3>Escribe y escucha</h3><p>Usa <code>/voice</code> para no repetir el comando.</p></li>
+        </ol>
+      </div>
+    </div>
+    <div class="banda">
+      <div class="ancho">
+        <h2>Comandos</h2>
+        <p class="sub">Las utilidades también funcionan con !. Hasta 500 caracteres por mensaje. Tras 10 minutos sin uso, el bot se desconecta.</p>
+        <dl class="comandos">
+        <div><dt><strong>Hablar</strong><span>Lee el texto con esa voz.</span></dt><dd><code>!nombre texto</code></dd></div>
+        <div><dt><strong>Ayuda</strong><span>Muestra las voces disponibles.</span></dt><dd><code>/help</code></dd></div>
+        <div><dt><strong>Voz por defecto</strong><span>Lo que escribas en el chat de la llamada se lee solo.</span></dt><dd><code>/voice nombre</code></dd></div>
+        <div><dt><strong>Quitar voz por defecto</strong><span>Vuelves a usar los comandos.</span></dt><dd><code>/voice off</code></dd></div>
+        <div><dt><strong>Saltar</strong><span>Corta el audio que está sonando.</span></dt><dd><code>/skip</code></dd></div>
+        <div><dt><strong>Traer al bot</strong><span>Desde el chat de la llamada.</span></dt><dd><code>/join</code></dd></div>
+        <div><dt><strong>Despedir al bot</strong><span>Sale del canal de voz.</span></dt><dd><code>/leave</code></dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="banda alterna">
+      <div class="ancho columnas">
+        <div>
+          <h2>Preguntas frecuentes</h2>
+          <p class="sub">¿Te queda alguna duda o quieres reportar algo?</p>
+          <p><a href="contacto">Contacto y reportes</a></p>
+        </div>
+        <div class="panel preguntas">
+        <details name="faq-es" open><summary>¿Es gratis?</summary><p>Sí, hoy EcoBot se puede usar sin pagar.</p></details>
+        <details name="faq-es"><summary>¿Tengo que instalar algo?</summary><p>No. Solo añades el bot a tu servidor.</p></details>
+        <details name="faq-es"><summary>¿Graba lo que se habla en la llamada?</summary><p>No. El bot no graba ni escucha el audio de los canales de voz.</p></details>
+        <details name="faq-es"><summary>¿Lee todos mis mensajes en voz alta?</summary><p>No. Solo los comandos de voz y, si activas <code>/voice</code>, lo que escribas en el chat del canal de voz en el que estás.</p></details>
+        <details name="faq-es"><summary>¿Las voces son reales?</summary><p>No. Son voces sintéticas generadas con inteligencia artificial, para entretenimiento.</p></details>
+        <details name="faq-es"><summary>¿Puedo pedir que retiren una voz?</summary><p>Sí. Si eres titular de una voz o de sus derechos, usa el <a href="contacto">formulario de contacto</a>.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section lang="en" data-titulo="EcoBot" hidden>
+    <div class="banda">
+      <div class="ancho portada">
+        <div class="titular">
+          <p class="chapa">Voice bot for Discord</p>
+          <h1>A bot that makes <em>your call talk</em></h1>
+          <p class="entradilla">Type a message and EcoBot says it in the voice channel, with the voice you pick.</p>
+          <div class="acciones">
+            <a class="boton grande" href="https://discord.com/oauth2/authorize?client_id=1524567131390218500&amp;scope=bot+applications.commands&amp;permissions=3238976">Add to Discord</a>
+            <a class="boton secundario grande" href="#voces-en">See the voices</a>
+          </div>
+          <p class="nota">Free · Nothing to install · Spanish and English</p>
+          <ul class="datos">
+            <li><strong>30+</strong><span>voices</span></li>
+            <li><strong data-servidores>—</strong><span>servers with EcoBot</span></li>
+            <li><strong>500</strong><span>characters at most</span></li>
+          </ul>
+        </div>
+        <figure class="discord" data-como="as">
+        <div class="ventana">
+          <div class="d-lateral">
+            <p class="d-servidor">My server</p>
+            <p class="d-grupo">TEXT CHANNELS</p>
+            <p class="d-canal"># chat</p>
+            <p class="d-canal"># memes</p>
+            <p class="d-grupo">VOICE CHANNELS</p>
+            <p class="d-canal activo"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>General</p>
+            <ul><li data-persona="Ana"><span class="av a1 " aria-hidden="true">A</span><span>Ana</span></li><li data-persona="Leo"><span class="av a2 " aria-hidden="true">L</span><span>Leo</span></li><li data-persona="Sofi"><span class="av a3 " aria-hidden="true">S</span><span>Sofi</span></li><li data-persona="EcoBot"><img class="av " src="logo-verde.webp" alt=""><span>EcoBot</span></li></ul>
+            <p class="d-conectado">Voice connected<small>General / My server</small></p>
+          </div>
+          <div class="d-llamada">
+            <p class="d-titulo"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>General</p>
+            <ul class="mosaicos"><li class="mosaico t-a1" data-persona="Ana"><span class="av a1 grande" aria-hidden="true">A</span><span class="etiqueta">Ana</span></li><li class="mosaico t-a2" data-persona="Leo"><span class="av a2 grande" aria-hidden="true">L</span><span class="etiqueta">Leo</span></li><li class="mosaico t-a3" data-persona="Sofi"><span class="av a3 grande" aria-hidden="true">S</span><span class="etiqueta">Sofi</span></li><li class="mosaico t-bot" data-persona="EcoBot"><img class="av grande" src="logo-verde.webp" alt=""><span class="etiqueta">EcoBot</span></li></ul>
+            <p class="subtitulo" hidden></p>
+            <div class="controles" aria-hidden="true">
+              <span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5" fill="currentColor"/><rect x="17" y="14" width="4" height="6" rx="1.5" fill="currentColor"/></svg></span><span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 14V8M9 11l3-3 3 3"/></svg></span><span class="colgar"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 14c5-5 13-5 18 0l-2.500 3-3.500-2v-2.500c-2-.700-4-.700-6 0V15l-3.500 2z" fill="currentColor"/></svg></span>
+            </div>
+          </div>
+          <div class="d-chat">
+            <p class="d-titulo"># General</p>
+            <div class="mensajes">
+            <div class="msg" data-quien="Ana" data-voz-demo="homero" data-dicho="hi, how is it going?"><span class="av a1 " aria-hidden="true">A</span><div><p class="quien"><b class="c-a1">Ana</b><time>today 21:14</time></p><p>!homero hi, how is it going?</p></div></div>
+            <div class="msg" data-quien="Leo" data-voz-demo="jorge" data-dicho="I made it, sorry for the delay"><span class="av a2 " aria-hidden="true">L</span><div><p class="quien"><b class="c-a2">Leo</b><time>today 21:14</time></p><p>!jorge I made it, sorry for the delay</p></div></div>
+            <div class="msg" data-quien="Sofi"><span class="av a3 " aria-hidden="true">S</span><div><p class="quien"><b class="c-a3">Sofi</b><time>today 21:15</time></p><p>!voz pedro</p></div></div>
+            <div class="msg" data-quien="EcoBot"><img class="av " src="logo-verde.webp" alt=""><div><p class="quien"><b class="c-bot">EcoBot</b><span class="app">APP</span><time>today 21:15</time></p><p>@Sofi listo: todo lo que escribas se leerá con la voz de <strong>pedro</strong>.</p></div></div>
+            <div class="msg" data-quien="Sofi" data-voz-demo="pedro" data-dicho="good night everyone"><span class="av a3 " aria-hidden="true">S</span><div><p class="quien"><b class="c-a3">Sofi</b><time>today 21:16</time></p><p>good night everyone</p></div></div>
+            <div class="msg" data-quien="Ana" data-voz-demo="milei" data-dicho="LET'S GO"><span class="av a1 " aria-hidden="true">A</span><div><p class="quien"><b class="c-a1">Ana</b><time>today 21:16</time></p><p>!milei LET'S GO</p></div></div>
+            <div class="msg" data-quien="Leo"><span class="av a2 " aria-hidden="true">L</span><div><p class="quien"><b class="c-a2">Leo</b><time>today 21:17</time></p><p>!skip</p></div></div>
+            </div>
+            <p class="escribir" data-reposo="Message #General">Message #General</p>
+          </div>
+        </div>
+      </figure>
+      </div>
+    </div>
+    <div class="banda" id="voces-en">
+      <div class="ancho">
+        <h2>Pick your voice</h2>
+        <p class="sub">Each voice is a command. Click one to copy it, then paste it into Discord.</p>
+        <div class="panel biblioteca">
+          <div class="barra">
+            <input type="search" class="buscar" placeholder="Search voices…" aria-label="Search voices…">
+            <p role="status" class="estado"></p>
+          </div>
+          <ul class="voces">
+          <li data-voz="jacinta"><button type="button" class="voz" data-copiar="!jacinta " data-aviso="Copied:"><span class="inicial" aria-hidden="true">J</span><span><strong>!jacinta</strong><small>AI voice</small></span></button></li>
+          <li data-voz="pedro"><button type="button" class="voz" data-copiar="!pedro " data-aviso="Copied:"><span class="inicial" aria-hidden="true">P</span><span><strong>!pedro</strong><small>AI voice</small></span></button></li>
+          <li data-voz="homero"><button type="button" class="voz" data-copiar="!homero " data-aviso="Copied:"><span class="inicial" aria-hidden="true">H</span><span><strong>!homero</strong><small>AI voice</small></span></button></li>
+          <li data-voz="michael"><button type="button" class="voz" data-copiar="!michael " data-aviso="Copied:"><span class="inicial" aria-hidden="true">M</span><span><strong>!michael</strong><small>AI voice</small></span></button></li>
+          <li data-voz="anub"><button type="button" class="voz" data-copiar="!anub " data-aviso="Copied:"><span class="inicial" aria-hidden="true">A</span><span><strong>!anub</strong><small>AI voice</small></span></button></li>
+          <li data-voz="cangrejo"><button type="button" class="voz" data-copiar="!cangrejo " data-aviso="Copied:"><span class="inicial" aria-hidden="true">C</span><span><strong>!cangrejo</strong><small>AI voice</small></span></button></li>
+          <li data-voz="urraquita"><button type="button" class="voz" data-copiar="!urraquita " data-aviso="Copied:"><span class="inicial" aria-hidden="true">U</span><span><strong>!urraquita</strong><small>AI voice</small></span></button></li>
+          <li data-voz="tasha"><button type="button" class="voz" data-copiar="!tasha " data-aviso="Copied:"><span class="inicial" aria-hidden="true">T</span><span><strong>!tasha</strong><small>AI voice</small></span></button></li>
+          <li data-voz="closs"><button type="button" class="voz" data-copiar="!closs " data-aviso="Copied:"><span class="inicial" aria-hidden="true">C</span><span><strong>!closs</strong><small>AI voice</small></span></button></li>
+          <li data-voz="messi"><button type="button" class="voz" data-copiar="!messi " data-aviso="Copied:"><span class="inicial" aria-hidden="true">M</span><span><strong>!messi</strong><small>AI voice</small></span></button></li>
+          <li data-voz="momo"><button type="button" class="voz" data-copiar="!momo " data-aviso="Copied:"><span class="inicial" aria-hidden="true">M</span><span><strong>!momo</strong><small>AI voice</small></span></button></li>
+          <li data-voz="trump"><button type="button" class="voz" data-copiar="!trump " data-aviso="Copied:"><span class="inicial" aria-hidden="true">T</span><span><strong>!trump</strong><small>AI voice</small></span></button></li>
+          <li data-voz="milei"><button type="button" class="voz" data-copiar="!milei " data-aviso="Copied:"><span class="inicial" aria-hidden="true">M</span><span><strong>!milei</strong><small>AI voice</small></span></button></li>
+          <li data-voz="bruno"><button type="button" class="voz" data-copiar="!bruno " data-aviso="Copied:"><span class="inicial" aria-hidden="true">B</span><span><strong>!bruno</strong><small>AI voice</small></span></button></li>
+          <li data-voz="neto"><button type="button" class="voz" data-copiar="!neto " data-aviso="Copied:"><span class="inicial" aria-hidden="true">N</span><span><strong>!neto</strong><small>AI voice</small></span></button></li>
+          <li data-voz="tate"><button type="button" class="voz" data-copiar="!tate " data-aviso="Copied:"><span class="inicial" aria-hidden="true">T</span><span><strong>!tate</strong><small>AI voice</small></span></button></li>
+          <li data-voz="elmo"><button type="button" class="voz" data-copiar="!elmo " data-aviso="Copied:"><span class="inicial" aria-hidden="true">E</span><span><strong>!elmo</strong><small>AI voice</small></span></button></li>
+          <li data-voz="mickey"><button type="button" class="voz" data-copiar="!mickey " data-aviso="Copied:"><span class="inicial" aria-hidden="true">M</span><span><strong>!mickey</strong><small>AI voice</small></span></button></li>
+          <li data-voz="quevedo"><button type="button" class="voz" data-copiar="!quevedo " data-aviso="Copied:"><span class="inicial" aria-hidden="true">Q</span><span><strong>!quevedo</strong><small>AI voice</small></span></button></li>
+          <li data-voz="saiko"><button type="button" class="voz" data-copiar="!saiko " data-aviso="Copied:"><span class="inicial" aria-hidden="true">S</span><span><strong>!saiko</strong><small>AI voice</small></span></button></li>
+          <li data-voz="anuel"><button type="button" class="voz" data-copiar="!anuel " data-aviso="Copied:"><span class="inicial" aria-hidden="true">A</span><span><strong>!anuel</strong><small>AI voice</small></span></button></li>
+          <li data-voz="cobrix"><button type="button" class="voz" data-copiar="!cobrix " data-aviso="Copied:"><span class="inicial" aria-hidden="true">C</span><span><strong>!cobrix</strong><small>AI voice</small></span></button></li>
+          <li data-voz="default"><button type="button" class="voz" data-copiar="!default " data-aviso="Copied:"><span class="inicial" aria-hidden="true">D</span><span><strong>!default</strong><small>AI voice</small></span></button></li>
+          <li data-voz="jorge"><button type="button" class="voz clasica" data-copiar="!jorge " data-aviso="Copied:"><span class="inicial" aria-hidden="true">J</span><span><strong>!jorge</strong><small>Loquendo</small></span></button></li>
+          <li data-voz="carlos"><button type="button" class="voz clasica" data-copiar="!carlos " data-aviso="Copied:"><span class="inicial" aria-hidden="true">C</span><span><strong>!carlos</strong><small>Loquendo</small></span></button></li>
+          <li data-voz="carmen"><button type="button" class="voz clasica" data-copiar="!carmen " data-aviso="Copied:"><span class="inicial" aria-hidden="true">C</span><span><strong>!carmen</strong><small>Loquendo</small></span></button></li>
+          <li data-voz="diego"><button type="button" class="voz clasica" data-copiar="!diego " data-aviso="Copied:"><span class="inicial" aria-hidden="true">D</span><span><strong>!diego</strong><small>Loquendo</small></span></button></li>
+          <li data-voz="esperanza"><button type="button" class="voz clasica" data-copiar="!esperanza " data-aviso="Copied:"><span class="inicial" aria-hidden="true">E</span><span><strong>!esperanza</strong><small>Loquendo</small></span></button></li>
+          <li data-voz="juan"><button type="button" class="voz clasica" data-copiar="!juan " data-aviso="Copied:"><span class="inicial" aria-hidden="true">J</span><span><strong>!juan</strong><small>Loquendo</small></span></button></li>
+          <li data-voz="soledad"><button type="button" class="voz clasica" data-copiar="!soledad " data-aviso="Copied:"><span class="inicial" aria-hidden="true">S</span><span><strong>!soledad</strong><small>Loquendo</small></span></button></li>
+          <li data-voz="empar"><button type="button" class="voz clasica" data-copiar="!empar " data-aviso="Copied:"><span class="inicial" aria-hidden="true">E</span><span><strong>!empar</strong><small>Loquendo</small></span></button></li>
+          </ul>
+          <p class="vacio" hidden>No voice has that name.</p>
+        </div>
+      </div>
+    </div>
+    <div class="banda alterna">
+      <div class="ancho">
+        <h2>Three steps</h2>
+        <p class="sub">No accounts or dashboards to set up.</p>
+        <ol class="pasos">
+        <li><h3>Add the bot</h3><p>Invite it to your Discord server.</p></li>
+        <li><h3>Join a voice channel</h3><p>EcoBot joins by itself when you ask for something.</p></li>
+        <li><h3>Type and listen</h3><p>Use <code>/voice</code> to skip repeating the command.</p></li>
+        </ol>
+      </div>
+    </div>
+    <div class="banda">
+      <div class="ancho">
+        <h2>Commands</h2>
+        <p class="sub">The utility commands work with ! too. Up to 500 characters per message. After 10 minutes without use, the bot disconnects.</p>
+        <dl class="comandos">
+        <div><dt><strong>Speak</strong><span>Reads the text in that voice.</span></dt><dd><code>!name text</code></dd></div>
+        <div><dt><strong>Help</strong><span>Shows the available voices.</span></dt><dd><code>/help</code></dd></div>
+        <div><dt><strong>Default voice</strong><span>What you type in the call chat is read automatically.</span></dt><dd><code>/voice name</code></dd></div>
+        <div><dt><strong>Remove default voice</strong><span>Go back to using commands.</span></dt><dd><code>/voice off</code></dd></div>
+        <div><dt><strong>Skip</strong><span>Stops the audio that is playing.</span></dt><dd><code>/skip</code></dd></div>
+        <div><dt><strong>Bring the bot</strong><span>From the call chat.</span></dt><dd><code>/join</code></dd></div>
+        <div><dt><strong>Dismiss the bot</strong><span>It leaves the voice channel.</span></dt><dd><code>/leave</code></dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="banda alterna">
+      <div class="ancho columnas">
+        <div>
+          <h2>Frequently asked</h2>
+          <p class="sub">Still have a question or something to report?</p>
+          <p><a href="contacto">Contact and reports</a></p>
+        </div>
+        <div class="panel preguntas">
+        <details name="faq-en" open><summary>Is it free?</summary><p>Yes, EcoBot can be used today at no cost.</p></details>
+        <details name="faq-en"><summary>Do I need to install anything?</summary><p>No. You just add the bot to your server.</p></details>
+        <details name="faq-en"><summary>Does it record the call?</summary><p>No. The bot does not record or listen to voice channel audio.</p></details>
+        <details name="faq-en"><summary>Does it read all my messages aloud?</summary><p>No. Only voice commands and, if you enable <code>/voice</code>, what you type in the chat of the voice channel you are in.</p></details>
+        <details name="faq-en"><summary>Are the voices real?</summary><p>No. They are synthetic voices generated by AI, for entertainment.</p></details>
+        <details name="faq-en"><summary>Can I ask for a voice to be removed?</summary><p>Yes. If you own a voice or the rights to it, use the <a href="contacto">contact form</a>.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
-<script>
-function set(l){
-  document.documentElement.lang=l;
-  document.querySelectorAll("section").forEach(s=>s.hidden=s.lang!==l);
-  document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
-  document.title=document.querySelector("section[lang="+l+"] h1").textContent;
-}
-let saved;try{saved=localStorage.getItem("lang")}catch(e){}
-const q=new URLSearchParams(location.search).get("lang");
-const l=[q,saved].find(v=>v==="es"||v==="en")||(navigator.language.startsWith("es")?"es":"en");
-set(l);
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{set(b.dataset.l);try{localStorage.setItem("lang",b.dataset.l)}catch(e){}});
-</script>
+<footer class="pie">
+  <div class="ancho columnas-pie">
+    <div>
+      <p class="marca"><img src="marca.svg" alt="EcoBot" width="184" height="40"></p>
+      <p><span lang="es">Las voces son sintéticas, generadas con inteligencia artificial, y tienen fines de entretenimiento.</span><span lang="en">Voices are synthetic, generated by artificial intelligence, and meant for entertainment.</span></p>
+    </div>
+    <div>
+      <h2><span lang="es">Producto</span><span lang="en">Product</span></h2>
+      <a href="https://discord.com/oauth2/authorize?client_id=1524567131390218500&amp;scope=bot+applications.commands&amp;permissions=3238976"><span lang="es">Añadir a Discord</span><span lang="en">Add to Discord</span></a>
+      <a href="./"><span lang="es">Voces y comandos</span><span lang="en">Voices and commands</span></a>
+    </div>
+    <div>
+      <h2>Legal</h2>
+      <a href="terminos"><span lang="es">Condiciones</span><span lang="en">Terms</span></a>
+      <a href="privacidad"><span lang="es">Privacidad</span><span lang="en">Privacy</span></a>
+      <a href="contacto"><span lang="es">Contacto y reportes</span><span lang="en">Contact and reports</span></a>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

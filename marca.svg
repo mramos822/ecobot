@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 552 120" width="552" height="120" role="img" aria-label="EcoBot"><svg x="0" y="0" width="120" height="120" viewBox="36 36 1860 1860"><defs>
+    <!-- mitad inferior derecha: disco lleno, con el altavoz y las ondas calados -->
+    <mask id="calado" maskUnits="userSpaceOnUse" x="0" y="0" width="1932" height="1932">
+      <path d="M1601 331 A898 898 0 0 1 331 1601 Z" fill="#fff"/>
+      <path d="M770 1160 L913 1018 H990 L1182 836 Q1207 818 1207 850 V1578 Q1207 1608 1182 1590 L990 1405 H786 Q770 1405 770 1389 Z" fill="#000"/>
+      <g fill="none" stroke="#000" stroke-width="62" stroke-linecap="round">
+        <path d="M1323 1019 A248 248 0 0 1 1323 1370"/>
+        <path d="M1388 925 A381 381 0 0 1 1388 1464"/>
+        <path d="M1455 840 A503 503 0 0 1 1455 1551"/>
+      </g>
+    </mask>
+    <!-- mitad superior izquierda: donde vive el robot (con un margen a la diagonal) -->
+    <clipPath id="arriba">
+      <path d="M0 0 H1905 L0 1905 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- aro -->
+  <circle cx="966" cy="966" r="884" fill="none" stroke="#fff" stroke-width="50"/>
+  <rect width="1932" height="1932" fill="#fff" mask="url(#calado)"/>
+
+  <!-- robot -->
+  <g clip-path="url(#arriba)" fill="none" stroke="#fff" stroke-width="56" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="846" cy="136" r="31" stroke-width="40"/>
+    <path d="M846 170 V262"/>
+    <rect x="541" y="266" width="612" height="425" rx="76"/>
+    <path d="M536 402 C440 412 440 540 536 552"/>
+    <path d="M1158 402 C1254 412 1254 540 1158 552"/>
+    <path d="M814 706 V752 M880 706 V752"/>
+    <path d="M1200 752 H640 Q540 752 540 860 V1150 Q540 1240 660 1250"/>
+    <circle cx="486" cy="860" r="56"/>
+    <path d="M448 912 V1245 M522 915 V1245" stroke-width="40"/>
+    <path d="M486 950 V1008 M486 1070 V1215" stroke-width="30"/>
+    <path d="M448 1245 C400 1290 415 1350 462 1362 V1312 L486 1290 L510 1312 V1362 C557 1350 572 1290 522 1245" stroke-width="40"/>
+  </g>
+  <g fill="#fff">
+    <circle cx="727" cy="446" r="48"/>
+    <circle cx="967" cy="446" r="48"/>
+    <rect x="792" y="521" width="111" height="31" rx="15"/>
+  </g>
+</svg><g transform="translate(138 60) scale(1.15) translate(-140 -61)" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M176 30H146V92H176M146 61H170"/>
+  <path d="M231 56C227 50 221 48 214 48C201 48 195 57 195 70S201 92 214 92C221 92 227 90 231 84"/>
+  <rect x="249" y="48" width="39" height="44" rx="18"/>
+  <path d="M311 30V92M311 30H329C350 30 350 59 329 59H311M329 59C355 59 355 92 329 92H311"/>
+  <rect x="364" y="48" width="39" height="44" rx="18"/>
+  <path d="M426 34V80Q426 92 440 92H444M415 50H442"/>
+  <path d="M463 50A24 24 0 0 1 463 80" stroke-width="8"/>
+  <path d="M477 38A42 42 0 0 1 477 92" stroke-width="8"/>
+</g></svg>

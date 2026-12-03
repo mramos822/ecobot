@@ -4,25 +4,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#070a07">
+<meta name="description" content="Política de Privacidad de EcoBot.">
 <title>Política de Privacidad de EcoBot</title>
-<style>
-body{margin:0;background:#111214;color:#dbdee1;font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:720px;margin:0 auto;padding:24px 20px 64px}
-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
-h1,h2{color:#fff;line-height:1.25}h2{margin-top:32px;font-size:1.2rem}
-a{color:#8ea1ff;overflow-wrap:anywhere}
-code{background:#2b2d31;padding:2px 5px;border-radius:4px}
-button{background:#2b2d31;color:#dbdee1;border:0;padding:6px 12px;cursor:pointer;font:inherit}
-button:first-child{border-radius:8px 0 0 8px}button:last-child{border-radius:0 8px 8px 0}
-button[aria-pressed=true]{background:#5865f2;color:#fff}
-</style>
+<link rel="icon" href="avatar.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="stylesheet" href="estilos.css">
+<script src="sitio.js" defer></script>
 </head>
 <body>
-<main>
-<nav><a href="./">EcoBot</a><span><button data-l="es" aria-pressed="true">Español</button><button data-l="en" aria-pressed="false">English</button></span></nav>
-<section lang="es">
+<a class="saltar" href="#contenido"><span lang="es">Saltar al contenido</span><span lang="en">Skip to content</span></a>
+<header class="cabecera">
+  <div class="ancho">
+    <a class="marca" href="./"><img src="marca.svg" alt="EcoBot" width="206" height="45"></a>
+    <nav aria-label="EcoBot">
+      <ul class="menu">
+        <li><a href="./"><span lang="es">Inicio</span><span lang="en">Home</span></a></li>
+        <li><a href="terminos"><span lang="es">Condiciones</span><span lang="en">Terms</span></a></li>
+        <li><a href="privacidad" aria-current="page"><span lang="es">Privacidad</span><span lang="en">Privacy</span></a></li>
+        <li><a href="contacto"><span lang="es">Contacto</span><span lang="en">Contact</span></a></li>
+      </ul>
+    </nav>
+    <div class="fin">
+    <div class="idiomas" role="group" aria-label="Idioma / Language">
+      <button type="button" data-l="es" lang="es" aria-pressed="true">ES</button>
+      <button type="button" data-l="en" lang="en" aria-pressed="false">EN</button>
+    </div>
+    <a class="boton chico" href="https://discord.com/oauth2/authorize?client_id=1524567131390218500&amp;scope=bot+applications.commands&amp;permissions=3238976"><span lang="es">Añadir</span><span lang="en">Add bot</span></a>
+    </div>
+  </div>
+</header>
+<main id="contenido" class="ancho lectura">
+  <section lang="es" data-titulo="Política de Privacidad de EcoBot">
 <h1>Política de Privacidad de EcoBot</h1>
-<p>Última actualización: 2 de diciembre de 2026</p>
+<p>Última actualización: 3 de diciembre de 2026</p>
 <h2>Qué datos procesa el bot</h2>
 <ul>
 <li><strong>Texto de los mensajes:</strong> el texto de los comandos de voz y, si activaste una voz predeterminada con <code>!voz</code>, los mensajes que escribas en el chat del canal de voz en el que estás. Se usa solo para generar el audio.</li>
@@ -39,16 +54,16 @@ button[aria-pressed=true]{background:#5865f2;color:#fff}
 <li>La preferencia de voz se guarda hasta que la quites con <code>!voz off</code>.</li>
 </ul>
 <h2>Con quién se comparten</h2>
-<p>Para generar la voz, el texto se envía a un servicio externo de síntesis de voz (Fish Audio) o a un servidor de voz propio del desarrollador. Fish Audio trata esos datos según su propia política de privacidad. No vendemos datos ni los usamos para publicidad ni para entrenar modelos.</p>
+<p>Para generar la voz, el texto se envía a un servicio externo de síntesis de voz (Fish Audio, o Google Cloud para la voz !default) o a un servidor de voz propio del desarrollador. Fish Audio y Google tratan esos datos según sus propias políticas de privacidad. No vendemos datos ni los usamos para publicidad ni para entrenar modelos.</p>
 <h2>Tus derechos</h2>
 <p>Puedes borrar tu preferencia con <code>!voz off</code>, o solicitar información o el borrado de tus datos mediante el contacto indicado abajo.</p>
 <h2>Contacto</h2>
 <p>Usa el <a href="contacto">formulario de contacto</a>. Es privado.</p>
 <p><a href="contacto">Contacto y reportes →</a></p>
-</section>
-<section lang="en" hidden>
+  </section>
+  <section lang="en" data-titulo="EcoBot Privacy Policy" hidden>
 <h1>EcoBot Privacy Policy</h1>
-<p>Last updated: December 2, 2026</p>
+<p>Last updated: December 3, 2026</p>
 <h2>What data the bot processes</h2>
 <ul>
 <li><strong>Message text:</strong> the text of voice commands and, if you enabled a default voice with <code>!voz</code>, the messages you write in the chat of the voice channel you are in. It is used only to generate audio.</li>
@@ -65,26 +80,32 @@ button[aria-pressed=true]{background:#5865f2;color:#fff}
 <li>The voice preference is kept until you remove it with <code>!voz off</code>.</li>
 </ul>
 <h2>Who data is shared with</h2>
-<p>To generate speech, the text is sent to an external speech synthesis service (Fish Audio) or to a voice server run by the developer. Fish Audio handles that data under its own privacy policy. We do not sell data or use it for advertising or model training.</p>
+<p>To generate speech, the text is sent to an external speech synthesis service (Fish Audio, or Google Cloud for the !default voice) or to a voice server run by the developer. Fish Audio and Google handle that data under their own privacy policies. We do not sell data or use it for advertising or model training.</p>
 <h2>Your rights</h2>
 <p>You can delete your preference with <code>!voz off</code>, or request information about your data or its deletion using the contact below.</p>
 <h2>Contact</h2>
 <p>Use the <a href="contacto">contact form</a>. It is private.</p>
 <p><a href="contacto">Contact and reports →</a></p>
-</section>
+  </section>
 </main>
-<script>
-function set(l){
-  document.documentElement.lang=l;
-  document.querySelectorAll("section").forEach(s=>s.hidden=s.lang!==l);
-  document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
-  document.title=document.querySelector("section[lang="+l+"] h1").textContent;
-}
-let saved;try{saved=localStorage.getItem("lang")}catch(e){}
-const q=new URLSearchParams(location.search).get("lang");
-const l=[q,saved].find(v=>v==="es"||v==="en")||(navigator.language.startsWith("es")?"es":"en");
-set(l);
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{set(b.dataset.l);try{localStorage.setItem("lang",b.dataset.l)}catch(e){}});
-</script>
+<footer class="pie">
+  <div class="ancho columnas-pie">
+    <div>
+      <p class="marca"><img src="marca.svg" alt="EcoBot" width="184" height="40"></p>
+      <p><span lang="es">Las voces son sintéticas, generadas con inteligencia artificial, y tienen fines de entretenimiento.</span><span lang="en">Voices are synthetic, generated by artificial intelligence, and meant for entertainment.</span></p>
+    </div>
+    <div>
+      <h2><span lang="es">Producto</span><span lang="en">Product</span></h2>
+      <a href="https://discord.com/oauth2/authorize?client_id=1524567131390218500&amp;scope=bot+applications.commands&amp;permissions=3238976"><span lang="es">Añadir a Discord</span><span lang="en">Add to Discord</span></a>
+      <a href="./"><span lang="es">Voces y comandos</span><span lang="en">Voices and commands</span></a>
+    </div>
+    <div>
+      <h2>Legal</h2>
+      <a href="terminos"><span lang="es">Condiciones</span><span lang="en">Terms</span></a>
+      <a href="privacidad"><span lang="es">Privacidad</span><span lang="en">Privacy</span></a>
+      <a href="contacto"><span lang="es">Contacto y reportes</span><span lang="en">Contact and reports</span></a>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

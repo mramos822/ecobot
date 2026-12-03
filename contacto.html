@@ -4,28 +4,38 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#070a07">
+<meta name="description" content="Contacto y reportes de EcoBot.">
 <title>Contacto y reportes</title>
-<style>
-body{margin:0;background:#111214;color:#dbdee1;font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:720px;margin:0 auto;padding:24px 20px 64px}
-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
-h1,h2{color:#fff;line-height:1.25}h2{margin-top:32px;font-size:1.2rem}
-a{color:#8ea1ff;overflow-wrap:anywhere}
-code{background:#2b2d31;padding:2px 5px;border-radius:4px}
-button{background:#2b2d31;color:#dbdee1;border:0;padding:6px 12px;cursor:pointer;font:inherit}
-button:first-child{border-radius:8px 0 0 8px}button:last-child{border-radius:0 8px 8px 0}
-button[aria-pressed=true]{background:#5865f2;color:#fff}
-label{display:block;margin:16px 0}
-select,textarea,input{display:block;box-sizing:border-box;width:100%;margin-top:6px;padding:10px;background:#1e1f22;color:#dbdee1;border:1px solid #3f4147;border-radius:8px;font:inherit}
-form button{background:#5865f2;color:#fff;border-radius:8px!important;padding:10px 18px}
-form button:disabled{opacity:.6}
-.trampa{position:absolute;left:-9999px}
-</style>
+<link rel="icon" href="avatar.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="stylesheet" href="estilos.css">
+<script src="sitio.js" defer></script>
 </head>
 <body>
-<main>
-<nav><a href="./">EcoBot</a><span><button data-l="es" aria-pressed="true">Español</button><button data-l="en" aria-pressed="false">English</button></span></nav>
-<section lang="es">
+<a class="saltar" href="#contenido"><span lang="es">Saltar al contenido</span><span lang="en">Skip to content</span></a>
+<header class="cabecera">
+  <div class="ancho">
+    <a class="marca" href="./"><img src="marca.svg" alt="EcoBot" width="206" height="45"></a>
+    <nav aria-label="EcoBot">
+      <ul class="menu">
+        <li><a href="./"><span lang="es">Inicio</span><span lang="en">Home</span></a></li>
+        <li><a href="terminos"><span lang="es">Condiciones</span><span lang="en">Terms</span></a></li>
+        <li><a href="privacidad"><span lang="es">Privacidad</span><span lang="en">Privacy</span></a></li>
+        <li><a href="contacto" aria-current="page"><span lang="es">Contacto</span><span lang="en">Contact</span></a></li>
+      </ul>
+    </nav>
+    <div class="fin">
+    <div class="idiomas" role="group" aria-label="Idioma / Language">
+      <button type="button" data-l="es" lang="es" aria-pressed="true">ES</button>
+      <button type="button" data-l="en" lang="en" aria-pressed="false">EN</button>
+    </div>
+    <a class="boton chico" href="https://discord.com/oauth2/authorize?client_id=1524567131390218500&amp;scope=bot+applications.commands&amp;permissions=3238976"><span lang="es">Añadir</span><span lang="en">Add bot</span></a>
+    </div>
+  </div>
+</header>
+<main id="contenido" class="ancho lectura">
+  <section lang="es" data-titulo="Contacto y reportes">
 <h1>Contacto y reportes</h1>
 <p>Cuéntanos qué pasa. Tu reporte es privado: solo lo ve el equipo de EcoBot.</p>
 <form data-wait="Enviando…" data-ok="Recibido. Gracias." data-many="Has enviado demasiados reportes. Intenta de nuevo en una hora." data-err="No se pudo enviar. Intenta más tarde.">
@@ -33,11 +43,11 @@ form button:disabled{opacity:.6}
 <label>Mensaje (mínimo 10 caracteres)<textarea name="mensaje" rows="7" minlength="10" maxlength="2000" required></textarea></label>
 <label>Cómo responderte (opcional): tu usuario de Discord o un correo<input name="contacto" maxlength="100" autocomplete="off"></label>
 <input name="web" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
-<button type="submit">Enviar reporte</button>
+<button type="submit" class="boton">Enviar reporte</button>
 <p role="status"></p>
 </form>
-</section>
-<section lang="en" hidden>
+  </section>
+  <section lang="en" data-titulo="Contact and reports" hidden>
 <h1>Contact and reports</h1>
 <p>Tell us what is going on. Your report is private: only the EcoBot team can see it.</p>
 <form data-wait="Sending…" data-ok="Received. Thank you." data-many="You have sent too many reports. Try again in an hour." data-err="Could not send. Try again later.">
@@ -45,33 +55,29 @@ form button:disabled{opacity:.6}
 <label>Message (at least 10 characters)<textarea name="mensaje" rows="7" minlength="10" maxlength="2000" required></textarea></label>
 <label>How to reply to you (optional): your Discord username or an email<input name="contacto" maxlength="100" autocomplete="off"></label>
 <input name="web" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
-<button type="submit">Send report</button>
+<button type="submit" class="boton">Send report</button>
 <p role="status"></p>
 </form>
-</section>
+  </section>
 </main>
-<script>
-function set(l){
-  document.documentElement.lang=l;
-  document.querySelectorAll("section").forEach(s=>s.hidden=s.lang!==l);
-  document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
-  document.title=document.querySelector("section[lang="+l+"] h1").textContent;
-}
-let saved;try{saved=localStorage.getItem("lang")}catch(e){}
-const q=new URLSearchParams(location.search).get("lang");
-const l=[q,saved].find(v=>v==="es"||v==="en")||(navigator.language.startsWith("es")?"es":"en");
-set(l);
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{set(b.dataset.l);try{localStorage.setItem("lang",b.dataset.l)}catch(e){}});
-document.querySelectorAll("form").forEach(f=>f.onsubmit=async e=>{
-  e.preventDefault();
-  const b=f.querySelector("button"),s=f.querySelector("[role=status]");
-  b.disabled=true;s.textContent=f.dataset.wait;
-  try{
-    const r=await fetch("https://150-136-153-186.sslip.io/reporte",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.fromEntries(new FormData(f)))});
-    if(r.ok){f.reset();s.textContent=f.dataset.ok}else s.textContent=r.status===429?f.dataset.many:f.dataset.err;
-  }catch(x){s.textContent=f.dataset.err}
-  b.disabled=false;
-});
-</script>
+<footer class="pie">
+  <div class="ancho columnas-pie">
+    <div>
+      <p class="marca"><img src="marca.svg" alt="EcoBot" width="184" height="40"></p>
+      <p><span lang="es">Las voces son sintéticas, generadas con inteligencia artificial, y tienen fines de entretenimiento.</span><span lang="en">Voices are synthetic, generated by artificial intelligence, and meant for entertainment.</span></p>
+    </div>
+    <div>
+      <h2><span lang="es">Producto</span><span lang="en">Product</span></h2>
+      <a href="https://discord.com/oauth2/authorize?client_id=1524567131390218500&amp;scope=bot+applications.commands&amp;permissions=3238976"><span lang="es">Añadir a Discord</span><span lang="en">Add to Discord</span></a>
+      <a href="./"><span lang="es">Voces y comandos</span><span lang="en">Voices and commands</span></a>
+    </div>
+    <div>
+      <h2>Legal</h2>
+      <a href="terminos"><span lang="es">Condiciones</span><span lang="en">Terms</span></a>
+      <a href="privacidad"><span lang="es">Privacidad</span><span lang="en">Privacy</span></a>
+      <a href="contacto"><span lang="es">Contacto y reportes</span><span lang="en">Contact and reports</span></a>
+    </div>
+  </div>
+</footer>
 </body>
 </html>
