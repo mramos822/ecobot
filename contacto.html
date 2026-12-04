@@ -16,10 +16,10 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="EcoBot, bot de voz para Discord: que lo diga Homero">
 <meta name="twitter:card" content="summary_large_image">
-<title>Contacto y reportes</title>
+<title>Contacto y soporte</title>
 <link rel="icon" href="avatar.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icono-180.png">
-<link rel="stylesheet" href="estilos.css">
+<link rel="stylesheet" href="estilos.css?v=2">
 <script src="sitio.js?v=2" defer></script>
 </head>
 <body>
@@ -45,11 +45,34 @@
   </div>
 </header>
 <main id="contenido" class="ancho lectura">
-  <section lang="es" data-titulo="Contacto y reportes">
-<h1>Contacto y reportes</h1>
-<p>Cuéntanos qué pasa. Tu reporte es privado: solo lo ve el equipo de EcoBot.</p>
+  <section lang="es" data-titulo="Contacto y soporte">
+<h1>Contacto y soporte</h1>
+<p>Ayuda con EcoBot, con tu premium o para reportar un problema.</p>
+
+<div class="ayudas">
+  <article>
+    <h2>Escríbenos</h2>
+    <p>Respondemos en un máximo de 7 días. Cuenta qué pasó y, si es sobre un cobro, tu ID de Discord y la fecha. Nunca mandes datos de tu tarjeta ni contraseñas.</p>
+    <p><a class="boton chico" href="mailto:ecobotsupport@gmail.com">ecobotsupport@gmail.com</a></p>
+  </article>
+  <article>
+    <h2>Premium y reembolsos</h2>
+    <ul><li>Cancela cuando quieras: en el <a href="https://panel.ecobotvoice.xyz/panel/">panel</a>, en Cuenta. Conservas premium hasta el final de lo pagado.</li><li>Reembolso completo de tu primer pago si lo pides dentro de 7 días; también de cobros duplicados o por error.</li><li>Pídelo a <a href="mailto:ecobotsupport@gmail.com">ecobotsupport@gmail.com</a>. Detalles en las <a href="terminos">condiciones</a>.</li></ul>
+  </article>
+  <article>
+    <h2>Si el bot no responde</h2>
+    <ul><li>Entra a un canal de voz antes de escribir <code>!nombre tu texto</code>.</li><li>Revisa que EcoBot tenga permiso para entrar, hablar y escribir en ese canal.</li><li>En Discord, <code>/help</code> muestra los comandos y <code>/myvoice</code> la voz que tienes puesta.</li></ul>
+  </article>
+  <article>
+    <h2>Voces y datos</h2>
+    <ul><li>¿Una voz es tuya y quieres retirarla? Usa el formulario con el motivo “Retirar una voz”.</li><li>Para ver o borrar tus datos, elige “Mis datos”. Qué guardamos está en <a href="privacidad">privacidad</a>.</li></ul>
+  </article>
+</div>
+
+<h2>Enviar un reporte</h2>
+<p>Tu reporte es privado: solo lo ve el equipo de EcoBot.</p>
 <form data-wait="Enviando…" data-ok="Recibido. Gracias." data-many="Has enviado demasiados reportes. Intenta de nuevo en una hora." data-err="No se pudo enviar. Intenta más tarde.">
-<label>Motivo<select name="tipo"><option value="problema">Problema o abuso</option><option value="voz">Retirar una voz</option><option value="otro">Pagos o reembolso</option><option value="datos">Mis datos</option><option value="otro">Otro</option></select></label>
+<label>Motivo<select name="tipo"><option value="problema">Problema o abuso</option><option value="voz">Retirar una voz</option><option value="pagos">Pagos o reembolso</option><option value="datos">Mis datos</option><option value="otro">Otro</option></select></label>
 <label>Mensaje (mínimo 10 caracteres)<textarea name="mensaje" rows="7" minlength="10" maxlength="2000" required></textarea></label>
 <label>Cómo responderte (opcional): tu usuario de Discord o un correo<input name="contacto" maxlength="100" autocomplete="off"></label>
 <input name="web" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -57,11 +80,34 @@
 <p role="status"></p>
 </form>
   </section>
-  <section lang="en" data-titulo="Contact and reports" hidden>
-<h1>Contact and reports</h1>
-<p>Tell us what is going on. Your report is private: only the EcoBot team can see it.</p>
+  <section lang="en" data-titulo="Contact and support" hidden>
+<h1>Contact and support</h1>
+<p>Help with EcoBot, with your premium, or to report a problem.</p>
+
+<div class="ayudas">
+  <article>
+    <h2>Email us</h2>
+    <p>We reply within 7 days. Tell us what happened and, if it is about a charge, your Discord ID and the date. Never send card details or passwords.</p>
+    <p><a class="boton chico" href="mailto:ecobotsupport@gmail.com">ecobotsupport@gmail.com</a></p>
+  </article>
+  <article>
+    <h2>Premium and refunds</h2>
+    <ul><li>Cancel any time: in the <a href="https://panel.ecobotvoice.xyz/panel/">dashboard</a>, under Account. You keep premium until the end of what you paid.</li><li>Full refund of your first payment if you ask within 7 days; also for duplicate or mistaken charges.</li><li>Request it at <a href="mailto:ecobotsupport@gmail.com">ecobotsupport@gmail.com</a>. Details in the <a href="terminos">terms</a>.</li></ul>
+  </article>
+  <article>
+    <h2>If the bot does not respond</h2>
+    <ul><li>Join a voice channel before typing <code>!name your text</code>.</li><li>Check that EcoBot has permission to join, speak and write in that channel.</li><li>In Discord, <code>/help</code> shows the commands and <code>/myvoice</code> the voice you have set.</li></ul>
+  </article>
+  <article>
+    <h2>Voices and data</h2>
+    <ul><li>Is a voice yours and you want it removed? Use the form with the reason “Remove a voice”.</li><li>To see or delete your data, pick “My data”. What we keep is in <a href="privacidad">privacy</a>.</li></ul>
+  </article>
+</div>
+
+<h2>Send a report</h2>
+<p>Your report is private: only the EcoBot team can see it.</p>
 <form data-wait="Sending…" data-ok="Received. Thank you." data-many="You have sent too many reports. Try again in an hour." data-err="Could not send. Try again later.">
-<label>Reason<select name="tipo"><option value="problema">Bug or abuse</option><option value="voz">Remove a voice</option><option value="otro">Payments or refund</option><option value="datos">My data</option><option value="otro">Other</option></select></label>
+<label>Reason<select name="tipo"><option value="problema">Bug or abuse</option><option value="voz">Remove a voice</option><option value="pagos">Payments or refund</option><option value="datos">My data</option><option value="otro">Other</option></select></label>
 <label>Message (at least 10 characters)<textarea name="mensaje" rows="7" minlength="10" maxlength="2000" required></textarea></label>
 <label>How to reply to you (optional): your Discord username or an email<input name="contacto" maxlength="100" autocomplete="off"></label>
 <input name="web" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
