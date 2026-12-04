@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EcoBot · Contact</title>
 <link rel="canonical" href="https://ecobotvoice.xyz/contacto">
-<meta http-equiv="refresh" content="0; url=/contacto?lang=en">
+<script>location.replace("/contacto?lang=" + (new URLSearchParams(location.search).get("lang") === "es" ? "es" : "en") + location.hash)</script>
+<noscript><meta http-equiv="refresh" content="0; url=/contacto?lang=en"></noscript>
 </head>
 <body style="background:#070a07;color:#e8f5e0;font-family:system-ui,sans-serif">
 <p><a href="/contacto?lang=en" style="color:#8cff3b">Contact</a></p>
