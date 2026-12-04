@@ -241,7 +241,6 @@ function ponerVocesNuevas(nuevas, base) {
 }
 
 const API = "https://150-136-153-186.sslip.io";
-const LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
 async function pedirEstado(base) {
   try {
     const r = await fetch(base + "/estado");
@@ -250,11 +249,7 @@ async function pedirEstado(base) {
 }
 async function contarServidores() {
   const estado = await pedirEstado(API);
-  // en la vista local, las voces nuevas salen del panel de tu PC
-  const local = LOCAL ? await pedirEstado("http://localhost:8791") : null;
-  const base = local ? "http://localhost:8791" : API;
-  const nuevas = (local || estado)?.nuevas;
-  if (Array.isArray(nuevas)) ponerVocesNuevas(nuevas, base);
+  if (Array.isArray(estado?.nuevas)) ponerVocesNuevas(estado.nuevas, API);
   if (!estado) return;
   const { servidores, usos } = estado;
   if (usos) mostrarUsos(usos);
@@ -274,8 +269,4 @@ function ponerPanel(url) {
     a.querySelector('[lang="en"]').textContent = "Dashboard";
   }
 }
-if (LOCAL) {
-  ponerPanel("http://localhost:8791/panel/");   // el de tu PC (python -m panel.probar_local)
-} else {
-  pedirEstado(API).then(estado => { if (estado?.panel) ponerPanel(API + "/panel/"); });
-}
+pedirEstado(API).then(estado => { if (estado?.panel) ponerPanel(API + "/panel/"); });
