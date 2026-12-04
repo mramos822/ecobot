@@ -6,6 +6,16 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#070a07">
 <meta name="description" content="EcoBot: bot de Discord que lee tu texto en la llamada con voces generadas con IA.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EcoBot">
+<meta property="og:title" content="EcoBot: que lo diga Homero">
+<meta property="og:description" content="Escribe y EcoBot lo dice en tu llamada de Discord, con más de 30 voces. Gratis para empezar.">
+<meta property="og:url" content="https://mramos822.github.io/ecobot/">
+<meta property="og:image" content="https://mramos822.github.io/ecobot/vista-previa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="EcoBot, bot de voz para Discord: que lo diga Homero">
+<meta name="twitter:card" content="summary_large_image">
 <title>EcoBot</title>
 <link rel="icon" href="avatar.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icono-180.png">
@@ -37,19 +47,17 @@
 <main id="contenido" class="inicio">
   <section lang="es" data-titulo="EcoBot">
     <div class="banda">
-      <div class="ancho portada">
-        <div class="titular">
-          <h1>El bot de voces con IA <em>para Discord</em></h1>
-          <p class="entradilla">Escribe y EcoBot lo dice en tu llamada, con más de 30 voces. Gratis.</p>
+      <div class="ancho portada robot">
+        <div class="titular">
+          <p class="sistema"><i aria-hidden="true"></i>EcoBot // en tu llamada</p>
+          <h1>Que lo diga <em class="turno" data-texto="Homero">Homero</em></h1>
+          <p class="entradilla">Escribes <code class="orden">!<b>homero</b> hola</code> y EcoBot lo suelta en tu llamada. Gratis para empezar, con más de 30 voces.</p>
+          <div class="elenco"><ul><li><button type="button" data-cara="homero" data-nombre="Homero" aria-label="Escuchar a Homero"><img src="avatares/homero.webp" alt="" width="56" height="56"></button></li><li><button type="button" data-cara="milei" data-nombre="Milei" aria-label="Escuchar a Milei"><img src="avatares/milei.webp" alt="" width="56" height="56"></button></li><li><button type="button" data-cara="messi" data-nombre="Messi" aria-label="Escuchar a Messi"><img src="avatares/messi.webp" alt="" width="56" height="56"></button></li><li><button type="button" data-cara="trump" data-nombre="Trump" aria-label="Escuchar a Trump"><img src="avatares/trump.webp" alt="" width="56" height="56"></button></li><li><button type="button" data-cara="jacinta" data-nombre="la Jacinta" aria-label="Escuchar a la Jacinta"><img src="avatares/jacinta.webp" alt="" width="56" height="56"></button></li><li><button type="button" data-cara="cangrejo" data-nombre="Don Cangrejo" aria-label="Escuchar a Don Cangrejo"><img src="avatares/cangrejo.webp" alt="" width="56" height="56"></button></li><li><button type="button" data-cara="elmo" data-nombre="Elmo" aria-label="Escuchar a Elmo"><img src="avatares/elmo.webp" alt="" width="56" height="56"></button></li></ul><p>Toca una cara para escucharla</p></div>
           <div class="acciones">
             <a class="boton grande" href="https://discord.com/oauth2/authorize?client_id=1524567131390218500&amp;scope=bot+applications.commands&amp;permissions=3238976">Añadir a Discord</a>
             <a class="boton secundario grande" href="#voces-es">Ver las voces</a>
-          </div>
-          <ul class="datos">
-            <li><strong>30+</strong><span>voces</span></li>
-            <li><strong data-servidores>—</strong><span>servidores con EcoBot</span></li>
-            <li><strong>500</strong><span>caracteres como máximo</span></li>
-          </ul>
+          </div>
+          <p class="pie-portada"><strong data-servidores>—</strong> servidores ya lo usan · hasta 300 caracteres por mensaje</p>
         </div>
         <figure class="discord" data-como="como">
         <div class="ventana">
@@ -132,6 +140,7 @@
           <li data-voz="diego"><button type="button" class="voz clasica" data-copiar="!diego "><img class="inicial" src="avatares/diego.webp" alt="" width="38" height="38"><span><strong>Diego (Loquendo)</strong><small>!diego</small></span></button></li>
           <li data-voz="esperanza"><button type="button" class="voz clasica" data-copiar="!esperanza "><img class="inicial" src="avatares/esperanza.webp" alt="" width="38" height="38"><span><strong>Esperanza (Loquendo)</strong><small>!esperanza</small></span></button></li>
           <li data-voz="juan"><button type="button" class="voz clasica" data-copiar="!juan "><img class="inicial" src="avatares/juan.webp" alt="" width="38" height="38"><span><strong>Juan (Loquendo)</strong><small>!juan</small></span></button></li>
+          <li data-voz="juanhp"><button type="button" class="voz clasica" data-copiar="!juanhp "><img class="inicial" src="avatares/juanhp.webp" alt="" width="38" height="38"><span><strong>Juan High Pitch</strong><small>!juanhp</small></span></button></li>
           <li data-voz="soledad"><button type="button" class="voz clasica" data-copiar="!soledad "><img class="inicial" src="avatares/soledad.webp" alt="" width="38" height="38"><span><strong>Soledad (Loquendo)</strong><small>!soledad</small></span></button></li>
           <li data-voz="empar"><button type="button" class="voz clasica" data-copiar="!empar "><img class="inicial" src="avatares/empar.webp" alt="" width="38" height="38"><span><strong>Empar (Loquendo)</strong><small>!empar</small></span></button></li>
           </ul>
@@ -140,10 +149,10 @@
         </div>
       </div>
     </div>
-    <div class="banda">
+    <div class="banda tec tec-comandos">
       <div class="ancho">
         <h2>Comandos</h2>
-        <p class="sub">Escríbelos en Discord. Los que empiezan con / también funcionan con !.</p>
+        <p class="sub">Escríbelos en Discord. Las voces se hablan con ! y los controles van con /.</p>
         <dl class="comandos">
           <div><dt><code>!nombre texto</code></dt><dd>Lee el texto con esa voz</dd></div>
           <div><dt><code>/voice nombre</code></dt><dd>Deja esa voz fija: lo que escribas en el chat de la llamada se lee solo</dd></div>
@@ -151,12 +160,15 @@
           <div><dt><code>/skip</code></dt><dd>Corta el audio que está sonando</dd></div>
           <div><dt><code>/join</code></dt><dd>Trae el bot, desde el chat de la llamada</dd></div>
           <div><dt><code>/leave</code></dt><dd>Lo saca del canal de voz</dd></div>
-          <div><dt><code>/idle</code></dt><dd>Hace que se vaya tras un tiempo sin uso (mínimo 600 s; off: nunca)</dd></div>
+          <div><dt><code>/voices</code></dt><dd>Las voces que puedes usar ahí</dd></div>
+          <div><dt><code>/settings</code></dt><dd>Inactividad, máximo de letras y bloqueo (administradores)</dd></div>
+          <div><dt><code>/premium</code></dt><dd>Tu plan y qué incluye premium</dd></div>
+          <div><dt><code>/dashboard</code></dt><dd>El enlace al panel de control</dd></div>
           <div><dt><code>/help</code></dt><dd>Muestra las voces disponibles</dd></div>
         </dl>
       </div>
     </div>
-    <div class="banda alterna">
+    <div class="banda alterna tec tec-faq">
       <div class="ancho columnas">
         <div>
           <h2>Preguntas frecuentes</h2>
@@ -164,7 +176,7 @@
           <p><a href="contacto">Contacto y reportes</a></p>
         </div>
         <div class="panel preguntas">
-        <details name="faq-es" open><summary>¿Es gratis?</summary><p>Sí, hoy EcoBot se puede usar sin pagar.</p></details>
+        <details name="faq-es" open><summary>¿Es gratis?</summary><p>Sí, EcoBot se puede usar sin pagar. Hay un plan premium opcional con más voces y mensajes más largos: mira <a href="terminos">precios y reembolsos</a>.</p></details>
         <details name="faq-es"><summary>¿Tengo que instalar algo?</summary><p>No. Solo añades el bot a tu servidor.</p></details>
         <details name="faq-es"><summary>¿Graba lo que se habla en la llamada?</summary><p>No. El bot no graba ni escucha el audio de los canales de voz.</p></details>
         <details name="faq-es"><summary>¿Lee todos mis mensajes en voz alta?</summary><p>No. Solo los comandos de voz y, si activas <code>/voice</code>, lo que escribas en el chat del canal de voz en el que estás.</p></details>
@@ -176,19 +188,17 @@
   </section>
   <section lang="en" data-titulo="EcoBot" hidden>
     <div class="banda">
-      <div class="ancho portada">
-        <div class="titular">
-          <h1>The AI voice bot <em>for Discord</em></h1>
-          <p class="entradilla">Type and EcoBot says it in your call, with 30+ voices. Free.</p>
+      <div class="ancho portada robot">
+        <div class="titular">
+          <p class="sistema"><i aria-hidden="true"></i>EcoBot // in your call</p>
+          <h1>Let it be said by <em class="turno" data-texto="Homero">Homero</em></h1>
+          <p class="entradilla">Type <code class="orden">!<b>homero</b> hello</code> and EcoBot says it in your call. Free to start, with 30+ voices.</p>
+          <div class="elenco"><ul><li><button type="button" data-cara="homero" data-nombre="Homero" aria-label="Listen to Homero"><img src="avatares/homero.webp" alt="" width="56" height="56"></button></li><li><button type="button" data-cara="milei" data-nombre="Milei" aria-label="Listen to Milei"><img src="avatares/milei.webp" alt="" width="56" height="56"></button></li><li><button type="button" data-cara="messi" data-nombre="Messi" aria-label="Listen to Messi"><img src="avatares/messi.webp" alt="" width="56" height="56"></button></li><li><button type="button" data-cara="trump" data-nombre="Trump" aria-label="Listen to Trump"><img src="avatares/trump.webp" alt="" width="56" height="56"></button></li><li><button type="button" data-cara="jacinta" data-nombre="Jacinta" aria-label="Listen to la Jacinta"><img src="avatares/jacinta.webp" alt="" width="56" height="56"></button></li><li><button type="button" data-cara="cangrejo" data-nombre="Don Cangrejo" aria-label="Listen to Don Cangrejo"><img src="avatares/cangrejo.webp" alt="" width="56" height="56"></button></li><li><button type="button" data-cara="elmo" data-nombre="Elmo" aria-label="Listen to Elmo"><img src="avatares/elmo.webp" alt="" width="56" height="56"></button></li></ul><p>Tap a face to hear it</p></div>
           <div class="acciones">
             <a class="boton grande" href="https://discord.com/oauth2/authorize?client_id=1524567131390218500&amp;scope=bot+applications.commands&amp;permissions=3238976">Add to Discord</a>
             <a class="boton secundario grande" href="#voces-en">See the voices</a>
-          </div>
-          <ul class="datos">
-            <li><strong>30+</strong><span>voices</span></li>
-            <li><strong data-servidores>—</strong><span>servers with EcoBot</span></li>
-            <li><strong>500</strong><span>characters at most</span></li>
-          </ul>
+          </div>
+          <p class="pie-portada"><strong data-servidores>—</strong> servers already use it · up to 300 characters per message</p>
         </div>
         <figure class="discord" data-como="as">
         <div class="ventana">
@@ -271,6 +281,7 @@
           <li data-voz="diego"><button type="button" class="voz clasica" data-copiar="!diego "><img class="inicial" src="avatares/diego.webp" alt="" width="38" height="38"><span><strong>Diego (Loquendo)</strong><small>!diego</small></span></button></li>
           <li data-voz="esperanza"><button type="button" class="voz clasica" data-copiar="!esperanza "><img class="inicial" src="avatares/esperanza.webp" alt="" width="38" height="38"><span><strong>Esperanza (Loquendo)</strong><small>!esperanza</small></span></button></li>
           <li data-voz="juan"><button type="button" class="voz clasica" data-copiar="!juan "><img class="inicial" src="avatares/juan.webp" alt="" width="38" height="38"><span><strong>Juan (Loquendo)</strong><small>!juan</small></span></button></li>
+          <li data-voz="juanhp"><button type="button" class="voz clasica" data-copiar="!juanhp "><img class="inicial" src="avatares/juanhp.webp" alt="" width="38" height="38"><span><strong>Juan High Pitch</strong><small>!juanhp</small></span></button></li>
           <li data-voz="soledad"><button type="button" class="voz clasica" data-copiar="!soledad "><img class="inicial" src="avatares/soledad.webp" alt="" width="38" height="38"><span><strong>Soledad (Loquendo)</strong><small>!soledad</small></span></button></li>
           <li data-voz="empar"><button type="button" class="voz clasica" data-copiar="!empar "><img class="inicial" src="avatares/empar.webp" alt="" width="38" height="38"><span><strong>Empar (Loquendo)</strong><small>!empar</small></span></button></li>
           </ul>
@@ -279,10 +290,10 @@
         </div>
       </div>
     </div>
-    <div class="banda">
+    <div class="banda tec tec-comandos">
       <div class="ancho">
         <h2>Commands</h2>
-        <p class="sub">Type them in Discord. The ones starting with / also work with !.</p>
+        <p class="sub">Type them in Discord. Voices are spoken with ! and controls use /.</p>
         <dl class="comandos">
           <div><dt><code>!name text</code></dt><dd>Reads the text in that voice</dd></div>
           <div><dt><code>/voice name</code></dt><dd>Keeps that voice: what you type in the call chat is read automatically</dd></div>
@@ -290,12 +301,15 @@
           <div><dt><code>/skip</code></dt><dd>Stops the audio that is playing</dd></div>
           <div><dt><code>/join</code></dt><dd>Brings the bot, from the call chat</dd></div>
           <div><dt><code>/leave</code></dt><dd>Removes it from the voice channel</dd></div>
-          <div><dt><code>/idle</code></dt><dd>Makes it leave after some time unused (at least 600 s; off: never)</dd></div>
+          <div><dt><code>/voices</code></dt><dd>The voices you can use there</dd></div>
+          <div><dt><code>/settings</code></dt><dd>Idle time, max letters and lock (admins)</dd></div>
+          <div><dt><code>/premium</code></dt><dd>Your plan and what premium includes</dd></div>
+          <div><dt><code>/dashboard</code></dt><dd>Link to the dashboard</dd></div>
           <div><dt><code>/help</code></dt><dd>Shows the available voices</dd></div>
         </dl>
       </div>
     </div>
-    <div class="banda alterna">
+    <div class="banda alterna tec tec-faq">
       <div class="ancho columnas">
         <div>
           <h2>Frequently asked</h2>
@@ -303,7 +317,7 @@
           <p><a href="contacto">Contact and reports</a></p>
         </div>
         <div class="panel preguntas">
-        <details name="faq-en" open><summary>Is it free?</summary><p>Yes, EcoBot can be used today at no cost.</p></details>
+        <details name="faq-en" open><summary>Is it free?</summary><p>Yes, EcoBot can be used at no cost. There is an optional premium plan with more voices and longer messages: see <a href="terminos">pricing and refunds</a>.</p></details>
         <details name="faq-en"><summary>Do I need to install anything?</summary><p>No. You just add the bot to your server.</p></details>
         <details name="faq-en"><summary>Does it record the call?</summary><p>No. The bot does not record or listen to voice channel audio.</p></details>
         <details name="faq-en"><summary>Does it read all my messages aloud?</summary><p>No. Only voice commands and, if you enable <code>/voice</code>, what you type in the chat of the voice channel you are in.</p></details>

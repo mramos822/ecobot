@@ -387,3 +387,84 @@ img.inicial { object-fit: cover; background: var(--panel); }
 .comandos code { padding: 0; border: 0; background: none; color: var(--verde); font-size: .92rem; }
 @media (max-width: 40rem) { .comandos div { grid-template-columns: 1fr; } }
 .cabeza h2 em { font-style: normal; color: var(--verde); }
+/* las fotos no se arrastran */
+img, svg { -webkit-user-drag: none; -webkit-touch-callout: none; }
+
+/* --- portada robotica: quien habla, y el elenco para oirlo ---
+   Nada se anima sin parar: el glitch dura un instante cada vez que cambia la voz */
+.banda:has(> .robot) { position: relative; isolation: isolate; overflow: hidden; }
+.banda:has(> .robot)::before { content: ""; position: absolute; inset: 0; z-index: -1; background:
+  linear-gradient(rgb(140 255 59 / .07) 1px, transparent 1px) 0 0 / 3rem 3rem,
+  linear-gradient(90deg, rgb(140 255 59 / .07) 1px, transparent 1px) 0 0 / 3rem 3rem; -webkit-mask-image: radial-gradient(75% 90% at 25% 45%, #000, transparent); mask-image: radial-gradient(75% 90% at 25% 45%, #000, transparent); }
+.robot .titular { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; }
+.sistema { display: flex; align-items: center; gap: .6rem; margin: 0 0 .8rem; color: var(--verde); font-size: .82rem; letter-spacing: .18em; text-transform: uppercase; }
+.sistema i { width: .55rem; height: .55rem; background: var(--verde); }
+.portada.robot h1 { font-family: "Chakra Petch", system-ui, sans-serif; font-weight: 700; letter-spacing: .01em; text-transform: uppercase; }
+.portada.robot h1 em { position: relative; display: block; width: fit-content; font-size: 1.25em; white-space: nowrap; text-shadow: .04em 0 rgb(255 45 110 / .55), -.04em 0 rgb(45 220 255 / .55); }
+.turno::before, .turno::after { content: attr(data-texto); position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.turno::before { color: #2ddcff; }
+.turno::after { color: #ff2d6e; }
+.turno.glitch::before { animation: corte-a .45s steps(1) 1; }
+.turno.glitch::after { animation: corte-b .45s steps(1) 1; }
+@keyframes corte-a {
+  0% { opacity: .9; translate: -.09em 0; clip-path: inset(5% 0 62% 0); }
+  33% { opacity: .9; translate: .07em 0; clip-path: inset(48% 0 22% 0); }
+  66% { opacity: .9; translate: -.04em 0; clip-path: inset(72% 0 4% 0); }
+  100% { opacity: 0; } }
+@keyframes corte-b {
+  0% { opacity: .9; translate: .09em 0; clip-path: inset(58% 0 12% 0); }
+  33% { opacity: .9; translate: -.08em 0; clip-path: inset(12% 0 66% 0); }
+  66% { opacity: .9; translate: .05em 0; clip-path: inset(36% 0 40% 0); }
+  100% { opacity: 0; } }
+.robot .entradilla { font-size: clamp(1rem, .85rem + .4vw, 1.2rem); }
+.orden { padding: .15em .55em; border: 1px solid var(--borde); border-left: 3px solid var(--verde); background: var(--panel); color: var(--titulo); white-space: nowrap; }
+.orden b { color: var(--verde); }
+.orden::after { content: "_"; color: var(--verde); }
+.elenco { margin-top: 1.5rem; }
+.elenco ul { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0; padding: 0; list-style: none; }
+/* caras con esquinas cortadas y lineas de pantalla */
+.elenco button { position: relative; display: block; padding: 2px; border: 0; background: var(--borde); cursor: pointer; transition: translate .18s, background .18s; clip-path: polygon(22% 0, 100% 0, 100% 78%, 78% 100%, 0 100%, 0 22%); }
+.elenco button::after { content: ""; position: absolute; inset: 2px; background: repeating-linear-gradient(transparent 0 2px, rgb(0 0 0 / .32) 2px 3px); pointer-events: none; }
+.elenco img { display: block; width: 3.5rem; height: 3.5rem; object-fit: cover; filter: grayscale(1) contrast(1.15); clip-path: polygon(22% 0, 100% 0, 100% 78%, 78% 100%, 0 100%, 0 22%); }
+.elenco button:hover { translate: 0 -3px; }
+.elenco button:hover img, .elenco .elegida img { filter: none; }
+.elenco .elegida { background: var(--verde); }
+.elenco .elegida::after, .elenco button:hover::after { display: none; }
+.elenco .sonando { background: #fff; }
+.elenco p { margin: .6rem 0 0; color: var(--suave); font-size: .8rem; }
+.elenco p::before { content: "> "; color: var(--verde); }
+.robot .acciones .boton { border-radius: 0; clip-path: polygon(.8rem 0, 100% 0, 100% calc(100% - .8rem), calc(100% - .8rem) 100%, 0 100%, 0 .8rem); }
+.robot .acciones .secundario { box-shadow: inset 0 0 0 1px var(--verde); }
+.pie-portada { margin: 1.5rem 0 0; color: var(--suave); font-size: .82rem; }
+.pie-portada strong { color: var(--verde); font-variant-numeric: tabular-nums; }
+
+/* --- comandos y preguntas, con el mismo aire robotico de la portada --- */
+.tec h2 { font-family: "Chakra Petch", system-ui, sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; }
+.tec h2::before { content: "// "; color: var(--verde); }
+.tec .sub { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: .9rem; }
+
+.tec-comandos .comandos { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); border: 0; }
+.tec-comandos .comandos > div { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: .55rem; padding: 1.1rem 1.1rem 2.6rem; border: 0; background: var(--panel); box-shadow: inset 0 0 0 1px var(--borde); clip-path: polygon(0 0, calc(100% - 1.1rem) 0, 100% 1.1rem, 100% 100%, 0 100%); transition: translate .18s, box-shadow .18s; }
+/* la esquina cortada, marcada en verde */
+.tec-comandos .comandos > div::after { content: ""; position: absolute; top: 0; right: 0; width: 1.1rem; height: 1.1rem; background: linear-gradient(45deg, var(--verde) 50%, transparent 50%); opacity: .5; }
+.tec-comandos .comandos > div:hover, .tec-comandos .comandos > div:focus-within { translate: 0 -3px; box-shadow: inset 0 0 0 1px var(--verde); }
+.tec-comandos .comandos code { font-size: 1.05rem; font-weight: 700; }
+.tec-comandos .comandos code::before { content: "> "; color: var(--suave); }
+.tec-comandos .comandos dd { font-size: .9rem; }
+/* el boton cubre la tarjeta; su texto queda abajo a la derecha */
+.tec-comandos .comandos button { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: flex-end; padding: .7rem 1rem; border: 0; background: none; color: var(--suave); font: 700 .72rem "Chakra Petch", system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+.tec-comandos .comandos > div:hover button { color: var(--verde); }
+
+.tec-faq .preguntas { display: grid; gap: .6rem; padding: 0; border: 0; background: none; counter-reset: pregunta; }
+.tec-faq .preguntas details { padding: 0 1.1rem; border: 0; border-left: 3px solid var(--borde); background: var(--panel); counter-increment: pregunta; transition: border-color .18s; }
+.tec-faq .preguntas details:hover, .tec-faq .preguntas details[open] { border-left-color: var(--verde); }
+.tec-faq .preguntas summary { display: flex; align-items: center; gap: .9rem; padding: 1rem 0; list-style: none; }
+.tec-faq .preguntas summary::-webkit-details-marker { display: none; }
+.tec-faq .preguntas summary::before { content: counter(pregunta, decimal-leading-zero); color: var(--verde); font: 700 .85rem ui-monospace, "Cascadia Code", Consolas, monospace; }
+.tec-faq .preguntas summary::after { content: "+"; margin-left: auto; color: var(--verde); font: 700 1.3rem/1 ui-monospace, Consolas, monospace; }
+.tec-faq .preguntas [open] summary::after { content: "−"; }
+.tec-faq .preguntas details p { margin: 0; padding: 0 0 1.1rem 2.1rem; }
+@media (prefers-reduced-motion: no-preference) { .tec-faq .preguntas [open] p { animation: respuesta .25s ease-out; } }
+@keyframes respuesta { from { opacity: 0; translate: -.6rem 0; } }
+.tec-faq .columnas > div:first-child a { display: inline-block; padding: .65rem 1.2rem; box-shadow: inset 0 0 0 1px var(--verde); font: 700 .82rem "Chakra Petch", system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; clip-path: polygon(.7rem 0, 100% 0, 100% calc(100% - .7rem), calc(100% - .7rem) 100%, 0 100%, 0 .7rem); }
+

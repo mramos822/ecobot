@@ -6,6 +6,16 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#070a07">
 <meta name="description" content="Política de Privacidad de EcoBot.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EcoBot">
+<meta property="og:title" content="Política de Privacidad de EcoBot">
+<meta property="og:description" content="Política de Privacidad de EcoBot.">
+<meta property="og:url" content="https://mramos822.github.io/ecobot/privacidad">
+<meta property="og:image" content="https://mramos822.github.io/ecobot/vista-previa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="EcoBot, bot de voz para Discord: que lo diga Homero">
+<meta name="twitter:card" content="summary_large_image">
 <title>Política de Privacidad de EcoBot</title>
 <link rel="icon" href="avatar.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icono-180.png">
@@ -37,55 +47,91 @@
 <main id="contenido" class="ancho lectura">
   <section lang="es" data-titulo="Política de Privacidad de EcoBot">
 <h1>Política de Privacidad de EcoBot</h1>
-<p>Última actualización: 3 de diciembre de 2026</p>
+<p>Última actualización: 4 de diciembre de 2026</p>
+<p>Aquí explicamos qué datos usa EcoBot (el bot de Discord, su panel web y esta página), para qué y durante cuánto tiempo.</p>
 <h2>Qué datos procesa el bot</h2>
 <ul>
-<li><strong>Texto de los mensajes:</strong> el texto de los comandos de voz y, si activaste una voz predeterminada con <code>!voz</code>, los mensajes que escribas en el chat del canal de voz en el que estás. Se usa solo para generar el audio.</li>
-<li><strong>Archivos adjuntos:</strong> el bot no abre su contenido; solo anuncia si enviaste una imagen, un video u otro archivo.</li>
-<li><strong>Preferencia de voz:</strong> si usas <code>!voz &lt;nombre&gt;</code>, se guarda tu ID de usuario de Discord junto con la voz elegida.</li>
+<li><strong>Texto de los mensajes:</strong> el de los comandos de voz y, si activaste una voz fija con <code>/voice</code>, lo que escribas en el chat del canal de voz en el que estás. Se usa solo para generar el audio.</li>
+<li><strong>Archivos adjuntos:</strong> el bot no abre su contenido; solo anuncia que enviaste una imagen, un video u otro archivo.</li>
+<li><strong>Voz fija:</strong> tu ID de usuario de Discord junto con la voz elegida.</li>
+<li><strong>Servidores:</strong> el ID del servidor, sus ajustes, las voces elegidas y cuántas veces se usa cada voz.</li>
 </ul>
 <p>El bot no graba ni escucha el audio de los canales de voz.</p>
+<h2>El panel web</h2>
+<ul>
+<li>Al entrar con Discord recibimos tu ID, nombre, nombre de usuario y foto de perfil.</li>
+<li>Comprobamos en qué servidores con EcoBot eres administrador, para dejarte configurarlos.</li>
+<li>Guardamos la fecha de tu primer acceso y un registro de las acciones hechas en el panel (con tu nombre e ID).</li>
+<li>Usamos una cookie de sesión que dura 7 días. No usamos cookies de publicidad.</li>
+<li>Tu navegador guarda una copia de lo que ves en el panel para cargarlo más rápido; se borra al cerrar sesión.</li>
+</ul>
+<h2>Voces que subes</h2>
+<p>Si creas una voz, el audio que subes se envía a Fish Audio para crear un modelo de esa voz. Nuestro servidor borra el audio al terminar; el modelo se conserva hasta que se elimine la voz. También guardamos el nombre, el comando, la foto, una muestra generada y el ID de quien la subió. Las voces públicas, con su nombre y foto, las ve cualquiera.</p>
+<h2>Pagos</h2>
+<p>Los pagos hechos en la web los procesa Stripe y los hechos en Discord los procesa Discord. No recibimos ni guardamos el número de tu tarjeta. Guardamos tu ID de Discord, el plan, las fechas y el identificador de la compra, para activar premium, atender reembolsos y cumplir obligaciones contables. En tu cuenta del panel se muestran la marca y los últimos 4 dígitos de la tarjeta, que consultamos a Stripe.</p>
 <h2>Reportes</h2>
-<p>Si usas el formulario de contacto, recibimos el motivo, el mensaje y, si lo escribes, el dato para responderte. Se guardan en un canal privado de Discord al que solo accede el equipo, hasta que pidas borrarlos o ya no sean necesarios. Tu dirección IP se usa de forma temporal (una hora, solo en memoria) para limitar el spam.</p>
+<p>Si usas el formulario de contacto, recibimos el motivo, el mensaje y, si lo escribes, el dato para responderte. Se guardan en un canal privado de Discord al que solo accede el equipo. Tu dirección IP se usa de forma temporal (una hora, solo en memoria) para limitar el spam.</p>
 <h2>Cuánto tiempo se guardan</h2>
 <ul>
-<li>El bot no guarda un historial de mensajes.</li>
-<li>Los archivos de audio generados son temporales y se borran después de reproducirse.</li>
-<li>La preferencia de voz se guarda hasta que la quites con <code>!voz off</code>.</li>
+<li>No guardamos un historial de mensajes, y el audio generado se borra después de reproducirse.</li>
+<li>La voz fija se guarda hasta que la quites con <code>/voice off</code>.</li>
+<li>Las voces subidas, hasta que se eliminen.</li>
+<li>Los ajustes, el registro del panel y los datos de premium, mientras sean necesarios para dar el servicio o hasta que pidas borrarlos.</li>
+<li>Los datos de pagos, el tiempo que exija la ley.</li>
 </ul>
 <h2>Con quién se comparten</h2>
-<p>Para generar la voz, el texto se envía a un servicio externo de síntesis de voz (Fish Audio, o Google Cloud para la voz !default) o a un servidor de voz propio del desarrollador. Fish Audio y Google tratan esos datos según sus propias políticas de privacidad. No vendemos datos ni los usamos para publicidad ni para entrenar modelos.</p>
+<p>Usamos estos servicios, que tratan los datos según sus propias políticas: Discord; Fish Audio y Google Cloud (generan voz a partir del texto); un servidor de voz propio; Stripe (pagos); Oracle Cloud (donde funcionan el bot y el panel) y GitHub Pages (donde está esta web).</p>
+<p>No vendemos datos ni los usamos para publicidad. Tus mensajes no se usan para entrenar modelos; los audios que subes se usan para crear la voz que pediste.</p>
+<h2>Edad</h2>
+<p>EcoBot no está dirigido a menores de 13 años (o de la edad mínima que Discord exija en tu país).</p>
 <h2>Tus derechos</h2>
-<p>Puedes borrar tu preferencia con <code>!voz off</code>, o solicitar información o el borrado de tus datos mediante el contacto indicado abajo.</p>
+<p>Puedes quitar tu voz fija, eliminar las voces que subiste y pedirnos acceso, corrección o borrado de tus datos escribiendo a <a href="mailto:ecobotsupport@gmail.com">ecobotsupport@gmail.com</a> o desde el <a href="contacto">formulario de contacto</a>.</p>
 <h2>Contacto</h2>
-<p>Usa el <a href="contacto">formulario de contacto</a>. Es privado.</p>
-<p><a href="contacto">Contacto y reportes →</a></p>
+<p><a href="mailto:ecobotsupport@gmail.com">ecobotsupport@gmail.com</a> o el <a href="contacto">formulario de contacto</a>.</p>
   </section>
   <section lang="en" data-titulo="EcoBot Privacy Policy" hidden>
 <h1>EcoBot Privacy Policy</h1>
-<p>Last updated: December 3, 2026</p>
+<p>Last updated: December 4, 2026</p>
+<p>This explains what data EcoBot (the Discord bot, its web dashboard and this site) uses, why and for how long.</p>
 <h2>What data the bot processes</h2>
 <ul>
-<li><strong>Message text:</strong> the text of voice commands and, if you enabled a default voice with <code>!voz</code>, the messages you write in the chat of the voice channel you are in. It is used only to generate audio.</li>
-<li><strong>Attachments:</strong> the bot does not open their contents; it only announces whether you sent an image, a video or another file.</li>
-<li><strong>Voice preference:</strong> if you use <code>!voz &lt;name&gt;</code>, your Discord user ID is stored along with the chosen voice.</li>
+<li><strong>Message text:</strong> the text of voice commands and, if you set a fixed voice with <code>/voice</code>, what you type in the chat of the voice channel you are in. It is used only to generate audio.</li>
+<li><strong>Attachments:</strong> the bot does not open them; it only announces that you sent an image, a video or another file.</li>
+<li><strong>Fixed voice:</strong> your Discord user ID together with the chosen voice.</li>
+<li><strong>Servers:</strong> the server ID, its settings, the chosen voices and how many times each voice is used.</li>
 </ul>
 <p>The bot does not record or listen to voice channel audio.</p>
+<h2>The web dashboard</h2>
+<ul>
+<li>When you sign in with Discord we receive your ID, name, username and profile picture.</li>
+<li>We check which servers with EcoBot you administer, so you can configure them.</li>
+<li>We keep the date of your first visit and a log of actions taken in the dashboard (with your name and ID).</li>
+<li>We use a session cookie that lasts 7 days. We use no advertising cookies.</li>
+<li>Your browser keeps a copy of what you see in the dashboard to load it faster; it is erased when you sign out.</li>
+</ul>
+<h2>Voices you upload</h2>
+<p>If you create a voice, the audio you upload is sent to Fish Audio to build a model of that voice. Our server deletes the audio when done; the model is kept until the voice is removed. We also keep the name, command, picture, a generated sample and the uploader's ID. Public voices, with their name and picture, are visible to anyone.</p>
+<h2>Payments</h2>
+<p>Web payments are processed by Stripe and Discord purchases by Discord. We never receive or store your card number. We keep your Discord ID, plan, dates and purchase identifier to activate premium, handle refunds and meet accounting duties. Your dashboard account shows the card brand and last 4 digits, which we request from Stripe.</p>
 <h2>Reports</h2>
-<p>If you use the contact form, we receive the reason, the message and, if you provide it, your reply details. They are kept in a private Discord channel that only the team can access, until you ask us to delete them or they are no longer needed. Your IP address is used temporarily (one hour, in memory only) to limit spam.</p>
+<p>If you use the contact form we receive the reason, the message and, if you provide it, how to reply. They are stored in a private Discord channel only the team can access. Your IP address is used temporarily (one hour, in memory only) to limit spam.</p>
 <h2>How long data is kept</h2>
 <ul>
-<li>The bot keeps no message history.</li>
-<li>Generated audio files are temporary and are deleted after playback.</li>
-<li>The voice preference is kept until you remove it with <code>!voz off</code>.</li>
+<li>We keep no message history, and generated audio is deleted after it plays.</li>
+<li>Your fixed voice is kept until you remove it with <code>/voice off</code>.</li>
+<li>Uploaded voices, until they are removed.</li>
+<li>Settings, the dashboard log and premium data, as long as needed to provide the service or until you ask us to delete them.</li>
+<li>Payment data, as long as the law requires.</li>
 </ul>
 <h2>Who data is shared with</h2>
-<p>To generate speech, the text is sent to an external speech synthesis service (Fish Audio, or Google Cloud for the !default voice) or to a voice server run by the developer. Fish Audio and Google handle that data under their own privacy policies. We do not sell data or use it for advertising or model training.</p>
+<p>We use these services, which handle data under their own policies: Discord; Fish Audio and Google Cloud (turn text into speech); our own voice server; Stripe (payments); Oracle Cloud (where the bot and dashboard run) and GitHub Pages (where this site is hosted).</p>
+<p>We do not sell data or use it for advertising. Your messages are not used to train models; audio you upload is used to create the voice you asked for.</p>
+<h2>Age</h2>
+<p>EcoBot is not directed at children under 13 (or the minimum age Discord requires in your country).</p>
 <h2>Your rights</h2>
-<p>You can delete your preference with <code>!voz off</code>, or request information about your data or its deletion using the contact below.</p>
+<p>You can remove your fixed voice, delete voices you uploaded, and ask us to access, correct or delete your data by writing to <a href="mailto:ecobotsupport@gmail.com">ecobotsupport@gmail.com</a> or using the <a href="contacto">contact form</a>.</p>
 <h2>Contact</h2>
-<p>Use the <a href="contacto">contact form</a>. It is private.</p>
-<p><a href="contacto">Contact and reports →</a></p>
+<p><a href="mailto:ecobotsupport@gmail.com">ecobotsupport@gmail.com</a> or the <a href="contacto">contact form</a>.</p>
   </section>
 </main>
 <footer class="pie">

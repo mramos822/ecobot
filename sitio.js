@@ -103,6 +103,63 @@ document.querySelectorAll(".biblioteca").forEach(caja => {
   });
 });
 
+// Portada: el titular dice quien habla; las caras van pasando hasta que tocas una
+document.querySelectorAll(".elenco").forEach(elenco => {
+  const portada = elenco.closest(".titular");
+  const caras = [...elenco.querySelectorAll("[data-cara]")];
+  let turno = 0, reloj = null;
+  const poner = i => {
+    turno = i;
+    const cara = caras[i];
+    caras.forEach(c => c.classList.toggle("elegida", c === cara));
+    const nombre = portada.querySelector(".turno");
+    portada.querySelector(".orden b").textContent = cara.dataset.cara;
+    descifrar(nombre, cara.dataset.nombre);
+  };
+  // un instante de interferencia: letras al azar que se van fijando, y los cortes del glitch
+  let cuadro = 0;
+  const descifrar = (nombre, final) => {
+    const escribir = texto => nombre.textContent = nombre.dataset.texto = texto;
+    cancelAnimationFrame(cuadro);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return escribir(final);
+    nombre.classList.remove("glitch");
+    void nombre.offsetWidth;   // reinicia la animacion
+    nombre.classList.add("glitch");
+    const inicio = performance.now(), signos = "#%&$/<>_01XZ";
+    const paso = ahora => {
+      const fijas = Math.floor(Math.max(0, ahora - inicio) / 400 * final.length);
+      escribir([...final].map((l, i) => i < fijas || l === " " ? l : signos[Math.random() * signos.length | 0]).join(""));
+      if (fijas < final.length) cuadro = requestAnimationFrame(paso);
+    };
+    cuadro = requestAnimationFrame(paso);
+  };
+  caras.forEach((cara, i) => cara.onclick = () => {
+    clearInterval(reloj);
+    caras.forEach(c => c.classList.remove("sonando"));
+    poner(i);
+    playVoiceSample(cara.dataset.cara, cara);
+  });
+  poner(0);
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+    reloj = setInterval(() => { if (!document.hidden) poner((turno + 1) % caras.length); }, 2600);
+});
+
+// Comandos: toda la tarjeta copia un ejemplo listo para pegar en Discord
+document.querySelectorAll(".tec-comandos .comandos > div").forEach(tarjeta => {
+  const en = tarjeta.closest("[lang]").lang === "en";
+  const ejemplo = tarjeta.querySelector("code").textContent
+    .replace(/(nombre|name)/, "homero").replace(/(texto|text)/, en ? "hello" : "hola");
+  const boton = document.createElement("button");
+  boton.type = "button";
+  boton.textContent = en ? "Copy" : "Copiar";
+  boton.setAttribute("aria-label", boton.textContent + " " + ejemplo);
+  boton.onclick = () => navigator.clipboard.writeText(ejemplo).then(() => {
+    boton.textContent = en ? "Copied ✓" : "Copiado ✓";
+    setTimeout(() => boton.textContent = en ? "Copy" : "Copiar", 1500);
+  });
+  tarjeta.append(boton);
+});
+
 // Llamada de ejemplo: alguien escribe, el mensaje aparece y EcoBot "habla".
 // Sin JavaScript o con movimiento reducido se ve el chat completo y quieto.
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -270,3 +327,7 @@ function ponerPanel(url) {
   }
 }
 pedirEstado(API).then(estado => { if (estado?.panel) ponerPanel(API + "/panel/"); });
+// Las fotos no se arrastran (tampoco el enlace que las envuelve).
+document.addEventListener("dragstart", (e) => {
+  if (e.target.closest?.("img, svg") || e.target.querySelector?.("img, svg")) e.preventDefault();
+});
