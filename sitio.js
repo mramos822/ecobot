@@ -326,7 +326,7 @@ function ponerPanel(url) {
     a.querySelector('[lang="en"]').textContent = "Dashboard";
   }
 }
-pedirEstado(API).then(estado => { if (estado?.panel) ponerPanel(API + "/panel/"); });
+pedirEstado(API).then(estado => { if (estado?.panel) ponerPanel("https://panel.ecobotvoice.xyz/panel/"); });
 // Las fotos no se arrastran (tampoco el enlace que las envuelve).
 document.addEventListener("dragstart", (e) => {
   if (e.target.closest?.("img, svg") || e.target.querySelector?.("img, svg")) e.preventDefault();
