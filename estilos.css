@@ -96,18 +96,21 @@ code {
 .menu a[aria-current="page"] { color: var(--verde); background: var(--panel); }
 
 .marca img { display: block; height: 2.8rem; width: auto; }
-.idiomas { display: flex; border: 1px solid var(--borde); border-radius: 999px; padding: 2px; }
+.idiomas { display: flex; align-items: center; margin-right: .4rem; }
 .idiomas button {
   border: 0;
-  border-radius: 999px;
+  border-bottom: 2px solid transparent;
   background: none;
   color: var(--suave);
   font: inherit;
   font-size: .9rem;
-  padding: .3rem .8rem;
+  padding: .3rem .15rem .15rem;
   cursor: pointer;
 }
-.idiomas button[aria-pressed="true"] { background: var(--verde); color: var(--sobre-verde); font-weight: 600; }
+.idiomas button + button { margin-left: 1.3rem; position: relative; }
+.idiomas button + button::before { content: ""; position: absolute; left: -.75rem; top: 25%; height: 55%; width: 1px; background: var(--borde); }
+.idiomas button:hover { color: var(--titulo); }
+.idiomas button[aria-pressed="true"] { color: var(--verde); border-bottom-color: var(--verde); }
 
 main { flex: 1; padding-block: 2.5rem 4rem; }
 main.inicio { padding-block: 0; }
@@ -151,50 +154,10 @@ main.inicio { padding-block: 0; }
 .nota { color: var(--suave); font-size: .88rem; }
 
 
-/* --- biblioteca de voces --- */
-.biblioteca { padding: 1rem; }
-.barra { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-bottom: 1rem; }
-.barra .buscar { flex: 1 1 14rem; width: auto; margin: 0; }
-.estado { margin: 0; min-height: 1.65em; color: var(--verde); font-size: .9rem; }
-.voces {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
-  gap: .6rem;
-  max-height: 30rem;
-  overflow: auto;
-  margin: 0;
-  padding: .2rem;
-  list-style: none;
-  scrollbar-color: #35503a transparent;
-}
-.voz {
-  display: flex;
-  align-items: center;
-  gap: .75rem;
-  width: 100%;
-  padding: .6rem .75rem;
-  background: var(--fondo);
-  border: 1px solid var(--borde);
-  border-radius: 12px;
-  color: var(--texto);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-.voz:hover { border-color: var(--verde); }
-.voz strong { display: block; color: var(--titulo); font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: .95rem; }
-.voz small { color: var(--suave); }
-.inicial { display: grid; place-items: center; flex: none; width: 2.4rem; height: 2.4rem; border-radius: 10px; background: var(--verde); color: var(--sobre-verde); font-weight: 800; }
-.voz.clasica .inicial { background: #2b3d2b; color: var(--verde); }
 .vacio { color: var(--suave); text-align: center; }
 
 /* --- dos columnas: pasos, chat y preguntas --- */
 .columnas { display: grid; gap: clamp(2rem, 5vw, 6rem); align-items: start; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
-.pasos { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); margin: 0; padding: 0; list-style: none; counter-reset: paso; }
-.pasos li { counter-increment: paso; display: grid; grid-template-columns: auto 1fr; column-gap: .9rem; padding: 1.2rem; background: var(--panel); border: 1px solid var(--borde); border-radius: 14px; }
-.pasos li::before { content: counter(paso); grid-row: span 2; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 8px; background: #1b2a17; color: var(--verde); font-weight: 800; }
-.pasos h3, .pasos p { margin: 0; }
-.pasos p { color: var(--suave); }
 
 .preguntas { padding: .25rem 1.25rem; }
 .preguntas details { border-top: 1px solid var(--borde); }
@@ -202,12 +165,6 @@ main.inicio { padding-block: 0; }
 .preguntas summary { padding: .9rem 0; font-weight: 700; color: var(--titulo); cursor: pointer; }
 .preguntas details p { margin: 0 0 1rem; color: var(--suave); }
 
-.comandos { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); margin: 0; }
-.comandos div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; padding: .9rem 1.1rem; background: var(--panel); border: 1px solid var(--borde); border-radius: 12px; }
-.comandos dt { flex: 1 1 12rem; }
-.comandos dt strong { display: block; color: var(--titulo); }
-.comandos dt span { color: var(--suave); font-size: .9rem; }
-.comandos dd { margin: 0; }
 
 
 
@@ -375,22 +332,58 @@ textarea:user-invalid { border-color: #ff8a7a; }
 /* --- letra del menu superior: Chakra Petch (licencia OFL, en fuentes/) --- */
 @font-face { font-family: "Chakra Petch"; font-weight: 600; font-display: swap; src: url("fuentes/chakra-petch-600.woff2") format("woff2"); }
 @font-face { font-family: "Chakra Petch"; font-weight: 700; font-display: swap; src: url("fuentes/chakra-petch-700.woff2") format("woff2"); }
-.cabecera .menu a, .cabecera .idiomas button, .cabecera .boton {
+.cabecera .menu a, .cabecera .idiomas button, .boton {
   font-family: "Chakra Petch", system-ui, sans-serif;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: .06em;
 }
-.cabecera .boton, .cabecera .idiomas button[aria-pressed="true"] { font-weight: 700; }
+.boton, .cabecera .idiomas button[aria-pressed="true"] { font-weight: 700; }
 
 
 /* --- datos bajo los botones de la portada --- */
 .datos { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; margin: 1.5rem 0 0; padding: 1.25rem 0 0; border-top: 1px solid var(--borde); list-style: none; }
-.datos strong { display: block; color: var(--verde); font-size: 1.8rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.datos strong { display: block; color: #fff; font-size: 1.8rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
 .datos span { color: var(--suave); font-size: .9rem; }
 @media (prefers-reduced-motion: no-preference) { .titular > :nth-child(6) { animation-delay: .5s; } }
 
 img.inicial { object-fit: cover; background: var(--panel); }
-[data-copiar].sonando { outline: 2px solid var(--verde); outline-offset: -2px; }
-[data-copiar].sonando .inicial { animation: pulsar .6s ease-in-out infinite alternate; }
+
+/* --- biblioteca de voces --- */
+#voces-es, #voces-en { padding-block: 3rem; }
+.cabeza { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; padding-bottom: 1.1rem; border-bottom: 1px solid var(--borde); }
+.cabeza h2 { margin: 0; }
+.cabeza .sub { margin: .15rem 0 0; }
+.barra { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.filtros { display: flex; gap: .35rem; }
+.filtros button, .ver-todas { border: 1px solid var(--borde); border-radius: 8px; background: none; color: var(--suave); font: 600 .78rem "Chakra Petch", system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+.filtros button { padding: .45rem .8rem; }
+.filtros button[aria-pressed="true"] { background: var(--verde); border-color: var(--verde); color: var(--sobre-verde); }
+.filtros button:not([aria-pressed="true"]):hover, .ver-todas:hover { border-color: var(--verde); color: var(--titulo); }
+.barra .buscar { width: 13rem; margin: 0; padding: .4rem .8rem; border-radius: 8px; font-size: .88rem; }
+.voces { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 1.25rem; margin: .5rem 0 0; padding: 0; list-style: none; }
+.voces li { border-bottom: 1px solid rgb(35 49 35 / .6); padding-block: .2rem; }
+.voces li[hidden] { display: none; }
+.voz { display: flex; align-items: center; gap: .65rem; width: 100%; padding: .4rem; background: none; border: 0; border-radius: 10px; color: var(--texto); font: inherit; text-align: left; cursor: pointer; }
+.voz:hover, .voz.sonando { background: var(--panel); }
+.voz > span:not(.usos) { display: flex; flex-direction: column; flex: 1; min-width: 0; line-height: 1.3; }
+.voz strong { overflow: hidden; color: var(--titulo); font-size: .86rem; text-overflow: ellipsis; white-space: nowrap; }
+.voz small { color: var(--suave); font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: .76rem; }
+.voz .usos { flex: none; color: var(--suave); font-size: .72rem; font-variant-numeric: tabular-nums; }
+.voz:is(:hover, .sonando) small { color: var(--verde); }
+.inicial { display: grid; place-items: center; flex: none; width: 2.3rem; height: 2.3rem; border-radius: 50%; background: var(--verde); color: var(--sobre-verde); font-weight: 800; }
+.voz.clasica .inicial { background: #2b3d2b; color: var(--verde); }
+.voz.sonando .inicial { outline: 2px solid var(--verde); outline-offset: 2px; animation: pulsar .6s ease-in-out infinite alternate; }
+.ver-todas { display: block; margin: 1.25rem auto 0; padding: .55rem 1.4rem; }
+.ver-todas[hidden] { display: none; }
 @keyframes pulsar { from { opacity: 1; } to { opacity: .6; } }
+@media (max-width: 60rem) { .voces { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 30rem) { .voces { grid-template-columns: 1fr; } .barra .buscar { width: 100%; } }
+
+/* --- comandos: una lista simple, sin tarjetas --- */
+.comandos { margin: 0; border-top: 1px solid var(--borde); }
+.comandos div { display: grid; grid-template-columns: 13rem 1fr; gap: .25rem 1.5rem; align-items: baseline; padding: .6rem 0; border-bottom: 1px solid rgb(35 49 35 / .6); }
+.comandos dd { margin: 0; color: var(--suave); }
+.comandos code { padding: 0; border: 0; background: none; color: var(--verde); font-size: .92rem; }
+@media (max-width: 40rem) { .comandos div { grid-template-columns: 1fr; } }
+.cabeza h2 em { font-style: normal; color: var(--verde); }

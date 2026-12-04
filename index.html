@@ -30,7 +30,7 @@
       <button type="button" data-l="es" lang="es" aria-pressed="true">ES</button>
       <button type="button" data-l="en" lang="en" aria-pressed="false">EN</button>
     </div>
-    <a class="boton chico" href="https://discord.com/oauth2/authorize?client_id=1524567131390218500&amp;scope=bot+applications.commands&amp;permissions=3238976"><span lang="es">Añadir</span><span lang="en">Add bot</span></a>
+    <a class="boton chico" data-panel href="https://discord.com/oauth2/authorize?client_id=1524567131390218500&amp;scope=bot+applications.commands&amp;permissions=3238976"><span lang="es">Añadir</span><span lang="en">Add bot</span></a>
     </div>
   </div>
 </header>
@@ -38,15 +38,13 @@
   <section lang="es" data-titulo="EcoBot">
     <div class="banda">
       <div class="ancho portada">
-        <div class="titular">
-          <p class="chapa">Bot de voces para Discord</p>
-          <h1>Un bot para hacer <em>hablar tu llamada</em></h1>
-          <p class="entradilla">Escribe un mensaje y EcoBot lo dice en el canal de voz, con la voz que elijas.</p>
+        <div class="titular">
+          <h1>El bot de voces con IA <em>para Discord</em></h1>
+          <p class="entradilla">Escribe y EcoBot lo dice en tu llamada, con más de 30 voces. Gratis.</p>
           <div class="acciones">
             <a class="boton grande" href="https://discord.com/oauth2/authorize?client_id=1524567131390218500&amp;scope=bot+applications.commands&amp;permissions=3238976">Añadir a Discord</a>
             <a class="boton secundario grande" href="#voces-es">Ver las voces</a>
-          </div>
-          <p class="nota">Gratis · Sin instalar nada · Español e inglés</p>
+          </div>
           <ul class="datos">
             <li><strong>30+</strong><span>voces</span></li>
             <li><strong data-servidores>—</strong><span>servidores con EcoBot</span></li>
@@ -92,74 +90,69 @@
     </div>
     <div class="banda" id="voces-es">
       <div class="ancho">
-        <h2>Elige tu voz</h2>
-        <p class="sub">Cada voz es un comando. Pulsa una para copiarlo y pégalo en Discord.</p>
-        <div class="panel biblioteca">
-          <div class="barra">
-            <input type="search" class="buscar" placeholder="Buscar voz…" aria-label="Buscar voz…">
-            <p role="status" class="estado"></p>
+        <div class="biblioteca">
+          <div class="cabeza">
+            <div><h2>¿Quién habla <em>por ti</em> hoy?</h2><p class="sub">Dales clic. Se mueren por abrir la boca.</p></div>
+            <div class="barra">
+              <div class="filtros" role="group"><button type="button" data-filtro="todas" aria-pressed="true">Todas</button><button type="button" data-filtro="ia" aria-pressed="false">Con IA</button><button type="button" data-filtro="clasica" aria-pressed="false">Loquendo</button></div>
+              <input type="search" class="buscar" placeholder="Buscar voz…" aria-label="Buscar voz…">
+            </div>
           </div>
           <ul class="voces">
-          <li data-voz="jacinta"><button type="button" class="voz" data-copiar="!jacinta " data-aviso="Copiado:"><img class="inicial foto" src="avatares/jacinta.webp" alt="" width="40" height="40" loading="lazy"><span><strong>!jacinta</strong><small>Voz con IA</small></span></button></li>
-          <li data-voz="pedro"><button type="button" class="voz" data-copiar="!pedro " data-aviso="Copiado:"><img class="inicial foto" src="avatares/pedro.webp" alt="" width="40" height="40" loading="lazy"><span><strong>!pedro</strong><small>Voz con IA</small></span></button></li>
-          <li data-voz="homero"><button type="button" class="voz" data-copiar="!homero " data-aviso="Copiado:"><img class="inicial foto" src="avatares/homero.webp" alt="" width="40" height="40" loading="lazy"><span><strong>!homero</strong><small>Voz con IA</small></span></button></li>
-          <li data-voz="michael"><button type="button" class="voz" data-copiar="!michael " data-aviso="Copiado:"><img class="inicial foto" src="avatares/michael.webp" alt="" width="40" height="40" loading="lazy"><span><strong>!michael</strong><small>Voz con IA</small></span></button></li>
-          <li data-voz="anub"><button type="button" class="voz" data-copiar="!anub " data-aviso="Copiado:"><img class="inicial foto" src="avatares/anub.webp" alt="" width="40" height="40" loading="lazy"><span><strong>!anub</strong><small>Voz con IA</small></span></button></li>
-          <li data-voz="cangrejo"><button type="button" class="voz" data-copiar="!cangrejo " data-aviso="Copiado:"><img class="inicial foto" src="avatares/cangrejo.webp" alt="" width="40" height="40" loading="lazy"><span><strong>!cangrejo</strong><small>Voz con IA</small></span></button></li>
-          <li data-voz="urraquita"><button type="button" class="voz" data-copiar="!urraquita " data-aviso="Copiado:"><img class="inicial foto" src="avatares/urraquita.webp" alt="" width="40" height="40" loading="lazy"><span><strong>!urraquita</strong><small>Voz con IA</small></span></button></li>
-          <li data-voz="tasha"><button type="button" class="voz" data-copiar="!tasha " data-aviso="Copiado:"><img class="inicial foto" src="avatares/tasha.webp" alt="" width="40" height="40" loading="lazy"><span><strong>!tasha</strong><small>Voz con IA</small></span></button></li>
-          <li data-voz="closs"><button type="button" class="voz" data-copiar="!closs " data-aviso="Copiado:"><img class="inicial foto" src="avatares/closs.webp" alt="" width="40" height="40" loading="lazy"><span><strong>!closs</strong><small>Voz con IA</small></span></button></li>
-          <li data-voz="messi"><button type="button" class="voz" data-copiar="!messi " data-aviso="Copiado:"><img class="inicial foto" src="avatares/messi.webp" alt="" width="40" height="40" loading="lazy"><span><strong>!messi</strong><small>Voz con IA</small></span></button></li>
-          <li data-voz="momo"><button type="button" class="voz" data-copiar="!momo " data-aviso="Copiado:"><img class="inicial foto" src="avatares/momo.webp" alt="" width="40" height="40" loading="lazy"><span><strong>!momo</strong><small>Voz con IA</small></span></button></li>
-          <li data-voz="trump"><button type="button" class="voz" data-copiar="!trump " data-aviso="Copiado:"><img class="inicial foto" src="avatares/trump.webp" alt="" width="40" height="40" loading="lazy"><span><strong>!trump</strong><small>Voz con IA</small></span></button></li>
-          <li data-voz="milei"><button type="button" class="voz" data-copiar="!milei " data-aviso="Copiado:"><img class="inicial foto" src="avatares/milei.webp" alt="" width="40" height="40" loading="lazy"><span><strong>!milei</strong><small>Voz con IA</small></span></button></li>
-          <li data-voz="bruno"><button type="button" class="voz" data-copiar="!bruno " data-aviso="Copiado:"><img class="inicial foto" src="avatares/bruno.webp" alt="" width="40" height="40" loading="lazy"><span><strong>!bruno</strong><small>Voz con IA</small></span></button></li>
-          <li data-voz="neto"><button type="button" class="voz" data-copiar="!neto " data-aviso="Copiado:"><img class="inicial foto" src="avatares/neto.webp" alt="" width="40" height="40" loading="lazy"><span><strong>!neto</strong><small>Voz con IA</small></span></button></li>
-          <li data-voz="tate"><button type="button" class="voz" data-copiar="!tate " data-aviso="Copiado:"><img class="inicial foto" src="avatares/tate.webp" alt="" width="40" height="40" loading="lazy"><span><strong>!tate</strong><small>Voz con IA</small></span></button></li>
-          <li data-voz="elmo"><button type="button" class="voz" data-copiar="!elmo " data-aviso="Copiado:"><img class="inicial foto" src="avatares/elmo.webp" alt="" width="40" height="40" loading="lazy"><span><strong>!elmo</strong><small>Voz con IA</small></span></button></li>
-          <li data-voz="mickey"><button type="button" class="voz" data-copiar="!mickey " data-aviso="Copiado:"><img class="inicial foto" src="avatares/mickey.webp" alt="" width="40" height="40" loading="lazy"><span><strong>!mickey</strong><small>Voz con IA</small></span></button></li>
-          <li data-voz="quevedo"><button type="button" class="voz" data-copiar="!quevedo " data-aviso="Copiado:"><img class="inicial foto" src="avatares/quevedo.webp" alt="" width="40" height="40" loading="lazy"><span><strong>!quevedo</strong><small>Voz con IA</small></span></button></li>
-          <li data-voz="saiko"><button type="button" class="voz" data-copiar="!saiko " data-aviso="Copiado:"><img class="inicial foto" src="avatares/saiko.webp" alt="" width="40" height="40" loading="lazy"><span><strong>!saiko</strong><small>Voz con IA</small></span></button></li>
-          <li data-voz="anuel"><button type="button" class="voz" data-copiar="!anuel " data-aviso="Copiado:"><img class="inicial foto" src="avatares/anuel.webp" alt="" width="40" height="40" loading="lazy"><span><strong>!anuel</strong><small>Voz con IA</small></span></button></li>
-          <li data-voz="cobrix"><button type="button" class="voz" data-copiar="!cobrix " data-aviso="Copiado:"><img class="inicial foto" src="avatares/cobrix.webp" alt="" width="40" height="40" loading="lazy"><span><strong>!cobrix</strong><small>Voz con IA</small></span></button></li>
-          <li data-voz="default"><button type="button" class="voz" data-copiar="!default " data-aviso="Copiado:"><img class="inicial foto" src="avatares/default.webp" alt="" width="40" height="40" loading="lazy"><span><strong>!default</strong><small>Voz con IA</small></span></button></li>
-          <li data-voz="jorge"><button type="button" class="voz clasica" data-copiar="!jorge " data-aviso="Copiado:"><img class="inicial" src="avatares/jorge.webp" alt="" width="38" height="38"><span><strong>!jorge</strong><small>Loquendo</small></span></button></li>
-          <li data-voz="carlos"><button type="button" class="voz clasica" data-copiar="!carlos " data-aviso="Copiado:"><img class="inicial" src="avatares/carlos.webp" alt="" width="38" height="38"><span><strong>!carlos</strong><small>Loquendo</small></span></button></li>
-          <li data-voz="carmen"><button type="button" class="voz clasica" data-copiar="!carmen " data-aviso="Copiado:"><img class="inicial" src="avatares/carmen.webp" alt="" width="38" height="38"><span><strong>!carmen</strong><small>Loquendo</small></span></button></li>
-          <li data-voz="diego"><button type="button" class="voz clasica" data-copiar="!diego " data-aviso="Copiado:"><img class="inicial" src="avatares/diego.webp" alt="" width="38" height="38"><span><strong>!diego</strong><small>Loquendo</small></span></button></li>
-          <li data-voz="esperanza"><button type="button" class="voz clasica" data-copiar="!esperanza " data-aviso="Copiado:"><img class="inicial" src="avatares/esperanza.webp" alt="" width="38" height="38"><span><strong>!esperanza</strong><small>Loquendo</small></span></button></li>
-          <li data-voz="juan"><button type="button" class="voz clasica" data-copiar="!juan " data-aviso="Copiado:"><img class="inicial" src="avatares/juan.webp" alt="" width="38" height="38"><span><strong>!juan</strong><small>Loquendo</small></span></button></li>
-          <li data-voz="soledad"><button type="button" class="voz clasica" data-copiar="!soledad " data-aviso="Copiado:"><img class="inicial" src="avatares/soledad.webp" alt="" width="38" height="38"><span><strong>!soledad</strong><small>Loquendo</small></span></button></li>
-          <li data-voz="empar"><button type="button" class="voz clasica" data-copiar="!empar " data-aviso="Copiado:"><img class="inicial" src="avatares/empar.webp" alt="" width="38" height="38"><span><strong>!empar</strong><small>Loquendo</small></span></button></li>
+          <li data-voz="jacinta"><button type="button" class="voz" data-copiar="!jacinta "><img class="inicial foto" src="avatares/jacinta.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Paisana Jacinta</strong><small>!jacinta</small></span></button></li>
+          <li data-voz="pedro"><button type="button" class="voz" data-copiar="!pedro "><img class="inicial foto" src="avatares/pedro.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Pedro Castillo</strong><small>!pedro</small></span></button></li>
+          <li data-voz="homero"><button type="button" class="voz" data-copiar="!homero "><img class="inicial foto" src="avatares/homero.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Homero Simpson</strong><small>!homero</small></span></button></li>
+          <li data-voz="michael"><button type="button" class="voz" data-copiar="!michael "><img class="inicial foto" src="avatares/michael.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Michael</strong><small>!michael</small></span></button></li>
+          <li data-voz="anub"><button type="button" class="voz" data-copiar="!anub "><img class="inicial foto" src="avatares/anub.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Anubis</strong><small>!anub</small></span></button></li>
+          <li data-voz="cangrejo"><button type="button" class="voz" data-copiar="!cangrejo "><img class="inicial foto" src="avatares/cangrejo.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Don Cangrejo</strong><small>!cangrejo</small></span></button></li>
+          <li data-voz="urraquita"><button type="button" class="voz" data-copiar="!urraquita "><img class="inicial foto" src="avatares/urraquita.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Urraquita</strong><small>!urraquita</small></span></button></li>
+          <li data-voz="tasha"><button type="button" class="voz" data-copiar="!tasha "><img class="inicial foto" src="avatares/tasha.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Tasha</strong><small>!tasha</small></span></button></li>
+          <li data-voz="closs"><button type="button" class="voz" data-copiar="!closs "><img class="inicial foto" src="avatares/closs.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Mariano Closs</strong><small>!closs</small></span></button></li>
+          <li data-voz="messi"><button type="button" class="voz" data-copiar="!messi "><img class="inicial foto" src="avatares/messi.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Lionel Messi</strong><small>!messi</small></span></button></li>
+          <li data-voz="momo"><button type="button" class="voz" data-copiar="!momo "><img class="inicial foto" src="avatares/momo.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Momo</strong><small>!momo</small></span></button></li>
+          <li data-voz="trump"><button type="button" class="voz" data-copiar="!trump "><img class="inicial foto" src="avatares/trump.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Donald Trump</strong><small>!trump</small></span></button></li>
+          <li data-voz="milei"><button type="button" class="voz" data-copiar="!milei "><img class="inicial foto" src="avatares/milei.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Javier Milei</strong><small>!milei</small></span></button></li>
+          <li data-voz="bruno"><button type="button" class="voz" data-copiar="!bruno "><img class="inicial foto" src="avatares/bruno.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Bruno</strong><small>!bruno</small></span></button></li>
+          <li data-voz="neto"><button type="button" class="voz" data-copiar="!neto "><img class="inicial foto" src="avatares/neto.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Neto</strong><small>!neto</small></span></button></li>
+          <li data-voz="tate"><button type="button" class="voz" data-copiar="!tate "><img class="inicial foto" src="avatares/tate.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Andrew Tate</strong><small>!tate</small></span></button></li>
+          <li data-voz="elmo"><button type="button" class="voz" data-copiar="!elmo "><img class="inicial foto" src="avatares/elmo.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Elmo</strong><small>!elmo</small></span></button></li>
+          <li data-voz="mickey"><button type="button" class="voz" data-copiar="!mickey "><img class="inicial foto" src="avatares/mickey.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Mickey Mouse</strong><small>!mickey</small></span></button></li>
+          <li data-voz="quevedo"><button type="button" class="voz" data-copiar="!quevedo "><img class="inicial foto" src="avatares/quevedo.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Quevedo</strong><small>!quevedo</small></span></button></li>
+          <li data-voz="saiko"><button type="button" class="voz" data-copiar="!saiko "><img class="inicial foto" src="avatares/saiko.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Saiko</strong><small>!saiko</small></span></button></li>
+          <li data-voz="anuel"><button type="button" class="voz" data-copiar="!anuel "><img class="inicial foto" src="avatares/anuel.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Anuel AA</strong><small>!anuel</small></span></button></li>
+          <li data-voz="cobrix"><button type="button" class="voz" data-copiar="!cobrix "><img class="inicial foto" src="avatares/cobrix.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Cobrix</strong><small>!cobrix</small></span></button></li>
+          <li data-voz="default"><button type="button" class="voz" data-copiar="!default "><img class="inicial foto" src="avatares/default.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Default</strong><small>!default</small></span></button></li>
+          <li data-voz="dave"><button type="button" class="voz" data-copiar="!dave "><img class="inicial foto" src="avatares/dave.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Dave</strong><small>!dave</small></span></button></li>
+          <li data-voz="clau"><button type="button" class="voz" data-copiar="!clau "><img class="inicial foto" src="avatares/clau.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Clau</strong><small>!clau</small></span></button></li>
+          <li data-voz="joe"><button type="button" class="voz" data-copiar="!joe "><img class="inicial foto" src="avatares/joe.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Joe</strong><small>!joe</small></span></button></li>
+          <li data-voz="kris"><button type="button" class="voz" data-copiar="!kris "><img class="inicial foto" src="avatares/kris.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Kris</strong><small>!kris</small></span></button></li>
+          <li data-voz="jorge"><button type="button" class="voz clasica" data-copiar="!jorge "><img class="inicial" src="avatares/jorge.webp" alt="" width="38" height="38"><span><strong>Jorge (Loquendo)</strong><small>!jorge</small></span></button></li>
+          <li data-voz="carlos"><button type="button" class="voz clasica" data-copiar="!carlos "><img class="inicial" src="avatares/carlos.webp" alt="" width="38" height="38"><span><strong>Carlos (Loquendo)</strong><small>!carlos</small></span></button></li>
+          <li data-voz="carmen"><button type="button" class="voz clasica" data-copiar="!carmen "><img class="inicial" src="avatares/carmen.webp" alt="" width="38" height="38"><span><strong>Carmen (Loquendo)</strong><small>!carmen</small></span></button></li>
+          <li data-voz="diego"><button type="button" class="voz clasica" data-copiar="!diego "><img class="inicial" src="avatares/diego.webp" alt="" width="38" height="38"><span><strong>Diego (Loquendo)</strong><small>!diego</small></span></button></li>
+          <li data-voz="esperanza"><button type="button" class="voz clasica" data-copiar="!esperanza "><img class="inicial" src="avatares/esperanza.webp" alt="" width="38" height="38"><span><strong>Esperanza (Loquendo)</strong><small>!esperanza</small></span></button></li>
+          <li data-voz="juan"><button type="button" class="voz clasica" data-copiar="!juan "><img class="inicial" src="avatares/juan.webp" alt="" width="38" height="38"><span><strong>Juan (Loquendo)</strong><small>!juan</small></span></button></li>
+          <li data-voz="soledad"><button type="button" class="voz clasica" data-copiar="!soledad "><img class="inicial" src="avatares/soledad.webp" alt="" width="38" height="38"><span><strong>Soledad (Loquendo)</strong><small>!soledad</small></span></button></li>
+          <li data-voz="empar"><button type="button" class="voz clasica" data-copiar="!empar "><img class="inicial" src="avatares/empar.webp" alt="" width="38" height="38"><span><strong>Empar (Loquendo)</strong><small>!empar</small></span></button></li>
           </ul>
           <p class="vacio" hidden>No hay ninguna voz con ese nombre.</p>
+          <button type="button" class="ver-todas" data-mas="Ver todas" data-menos="Ver menos" aria-expanded="false" hidden></button>
         </div>
-      </div>
-    </div>
-    <div class="banda alterna">
-      <div class="ancho">
-        <h2>Funciona en tres pasos</h2>
-        <p class="sub">No hay cuentas ni paneles que configurar.</p>
-        <ol class="pasos">
-        <li><h3>Añade el bot</h3><p>Invítalo a tu servidor de Discord.</p></li>
-        <li><h3>Entra a un canal de voz</h3><p>EcoBot se une solo cuando le pides algo.</p></li>
-        <li><h3>Escribe y escucha</h3><p>Usa <code>/voice</code> para no repetir el comando.</p></li>
-        </ol>
       </div>
     </div>
     <div class="banda">
       <div class="ancho">
         <h2>Comandos</h2>
-        <p class="sub">Las utilidades también funcionan con !. Hasta 500 caracteres por mensaje. El bot se va cuando la llamada queda vacía.</p>
+        <p class="sub">Escríbelos en Discord. Los que empiezan con / también funcionan con !.</p>
         <dl class="comandos">
-        <div><dt><strong>Hablar</strong><span>Lee el texto con esa voz.</span></dt><dd><code>!nombre texto</code></dd></div>
-        <div><dt><strong>Ayuda</strong><span>Muestra las voces disponibles.</span></dt><dd><code>/help</code></dd></div>
-        <div><dt><strong>Voz por defecto</strong><span>Lo que escribas en el chat de la llamada se lee solo.</span></dt><dd><code>/voice nombre</code></dd></div>
-        <div><dt><strong>Quitar voz por defecto</strong><span>Vuelves a usar los comandos.</span></dt><dd><code>/voice off</code></dd></div>
-        <div><dt><strong>Saltar</strong><span>Corta el audio que está sonando.</span></dt><dd><code>/skip</code></dd></div>
-        <div><dt><strong>Traer al bot</strong><span>Desde el chat de la llamada.</span></dt><dd><code>/join</code></dd></div>
-        <div><dt><strong>Despedir al bot</strong><span>Sale del canal de voz.</span></dt><dd><code>/leave</code></dd></div>
-        <div><dt><strong>Inactividad</strong><span>Que se vaya tras un tiempo sin uso (mínimo 600 s; off: nunca).</span></dt><dd><code>/idle</code></dd></div>
+          <div><dt><code>!nombre texto</code></dt><dd>Lee el texto con esa voz</dd></div>
+          <div><dt><code>/voice nombre</code></dt><dd>Deja esa voz fija: lo que escribas en el chat de la llamada se lee solo</dd></div>
+          <div><dt><code>/voice off</code></dt><dd>Quita la voz fija</dd></div>
+          <div><dt><code>/skip</code></dt><dd>Corta el audio que está sonando</dd></div>
+          <div><dt><code>/join</code></dt><dd>Trae el bot, desde el chat de la llamada</dd></div>
+          <div><dt><code>/leave</code></dt><dd>Lo saca del canal de voz</dd></div>
+          <div><dt><code>/idle</code></dt><dd>Hace que se vaya tras un tiempo sin uso (mínimo 600 s; off: nunca)</dd></div>
+          <div><dt><code>/help</code></dt><dd>Muestra las voces disponibles</dd></div>
         </dl>
       </div>
     </div>
@@ -184,15 +177,13 @@
   <section lang="en" data-titulo="EcoBot" hidden>
     <div class="banda">
       <div class="ancho portada">
-        <div class="titular">
-          <p class="chapa">Voice bot for Discord</p>
-          <h1>A bot that makes <em>your call talk</em></h1>
-          <p class="entradilla">Type a message and EcoBot says it in the voice channel, with the voice you pick.</p>
+        <div class="titular">
+          <h1>The AI voice bot <em>for Discord</em></h1>
+          <p class="entradilla">Type and EcoBot says it in your call, with 30+ voices. Free.</p>
           <div class="acciones">
             <a class="boton grande" href="https://discord.com/oauth2/authorize?client_id=1524567131390218500&amp;scope=bot+applications.commands&amp;permissions=3238976">Add to Discord</a>
             <a class="boton secundario grande" href="#voces-en">See the voices</a>
-          </div>
-          <p class="nota">Free · Nothing to install · Spanish and English</p>
+          </div>
           <ul class="datos">
             <li><strong>30+</strong><span>voices</span></li>
             <li><strong data-servidores>—</strong><span>servers with EcoBot</span></li>
@@ -238,74 +229,69 @@
     </div>
     <div class="banda" id="voces-en">
       <div class="ancho">
-        <h2>Pick your voice</h2>
-        <p class="sub">Each voice is a command. Click one to copy it, then paste it into Discord.</p>
-        <div class="panel biblioteca">
-          <div class="barra">
-            <input type="search" class="buscar" placeholder="Search voices…" aria-label="Search voices…">
-            <p role="status" class="estado"></p>
+        <div class="biblioteca">
+          <div class="cabeza">
+            <div><h2>Who talks <em>for you</em> today?</h2><p class="sub">Give them a click. They are dying to run their mouths.</p></div>
+            <div class="barra">
+              <div class="filtros" role="group"><button type="button" data-filtro="todas" aria-pressed="true">All</button><button type="button" data-filtro="ia" aria-pressed="false">AI</button><button type="button" data-filtro="clasica" aria-pressed="false">Loquendo</button></div>
+              <input type="search" class="buscar" placeholder="Search voices…" aria-label="Search voices…">
+            </div>
           </div>
           <ul class="voces">
-          <li data-voz="jacinta"><button type="button" class="voz" data-copiar="!jacinta " data-aviso="Copied:"><img class="inicial foto" src="avatares/jacinta.webp" alt="" width="40" height="40" loading="lazy"><span><strong>!jacinta</strong><small>AI voice</small></span></button></li>
-          <li data-voz="pedro"><button type="button" class="voz" data-copiar="!pedro " data-aviso="Copied:"><img class="inicial foto" src="avatares/pedro.webp" alt="" width="40" height="40" loading="lazy"><span><strong>!pedro</strong><small>AI voice</small></span></button></li>
-          <li data-voz="homero"><button type="button" class="voz" data-copiar="!homero " data-aviso="Copied:"><img class="inicial foto" src="avatares/homero.webp" alt="" width="40" height="40" loading="lazy"><span><strong>!homero</strong><small>AI voice</small></span></button></li>
-          <li data-voz="michael"><button type="button" class="voz" data-copiar="!michael " data-aviso="Copied:"><img class="inicial foto" src="avatares/michael.webp" alt="" width="40" height="40" loading="lazy"><span><strong>!michael</strong><small>AI voice</small></span></button></li>
-          <li data-voz="anub"><button type="button" class="voz" data-copiar="!anub " data-aviso="Copied:"><img class="inicial foto" src="avatares/anub.webp" alt="" width="40" height="40" loading="lazy"><span><strong>!anub</strong><small>AI voice</small></span></button></li>
-          <li data-voz="cangrejo"><button type="button" class="voz" data-copiar="!cangrejo " data-aviso="Copied:"><img class="inicial foto" src="avatares/cangrejo.webp" alt="" width="40" height="40" loading="lazy"><span><strong>!cangrejo</strong><small>AI voice</small></span></button></li>
-          <li data-voz="urraquita"><button type="button" class="voz" data-copiar="!urraquita " data-aviso="Copied:"><img class="inicial foto" src="avatares/urraquita.webp" alt="" width="40" height="40" loading="lazy"><span><strong>!urraquita</strong><small>AI voice</small></span></button></li>
-          <li data-voz="tasha"><button type="button" class="voz" data-copiar="!tasha " data-aviso="Copied:"><img class="inicial foto" src="avatares/tasha.webp" alt="" width="40" height="40" loading="lazy"><span><strong>!tasha</strong><small>AI voice</small></span></button></li>
-          <li data-voz="closs"><button type="button" class="voz" data-copiar="!closs " data-aviso="Copied:"><img class="inicial foto" src="avatares/closs.webp" alt="" width="40" height="40" loading="lazy"><span><strong>!closs</strong><small>AI voice</small></span></button></li>
-          <li data-voz="messi"><button type="button" class="voz" data-copiar="!messi " data-aviso="Copied:"><img class="inicial foto" src="avatares/messi.webp" alt="" width="40" height="40" loading="lazy"><span><strong>!messi</strong><small>AI voice</small></span></button></li>
-          <li data-voz="momo"><button type="button" class="voz" data-copiar="!momo " data-aviso="Copied:"><img class="inicial foto" src="avatares/momo.webp" alt="" width="40" height="40" loading="lazy"><span><strong>!momo</strong><small>AI voice</small></span></button></li>
-          <li data-voz="trump"><button type="button" class="voz" data-copiar="!trump " data-aviso="Copied:"><img class="inicial foto" src="avatares/trump.webp" alt="" width="40" height="40" loading="lazy"><span><strong>!trump</strong><small>AI voice</small></span></button></li>
-          <li data-voz="milei"><button type="button" class="voz" data-copiar="!milei " data-aviso="Copied:"><img class="inicial foto" src="avatares/milei.webp" alt="" width="40" height="40" loading="lazy"><span><strong>!milei</strong><small>AI voice</small></span></button></li>
-          <li data-voz="bruno"><button type="button" class="voz" data-copiar="!bruno " data-aviso="Copied:"><img class="inicial foto" src="avatares/bruno.webp" alt="" width="40" height="40" loading="lazy"><span><strong>!bruno</strong><small>AI voice</small></span></button></li>
-          <li data-voz="neto"><button type="button" class="voz" data-copiar="!neto " data-aviso="Copied:"><img class="inicial foto" src="avatares/neto.webp" alt="" width="40" height="40" loading="lazy"><span><strong>!neto</strong><small>AI voice</small></span></button></li>
-          <li data-voz="tate"><button type="button" class="voz" data-copiar="!tate " data-aviso="Copied:"><img class="inicial foto" src="avatares/tate.webp" alt="" width="40" height="40" loading="lazy"><span><strong>!tate</strong><small>AI voice</small></span></button></li>
-          <li data-voz="elmo"><button type="button" class="voz" data-copiar="!elmo " data-aviso="Copied:"><img class="inicial foto" src="avatares/elmo.webp" alt="" width="40" height="40" loading="lazy"><span><strong>!elmo</strong><small>AI voice</small></span></button></li>
-          <li data-voz="mickey"><button type="button" class="voz" data-copiar="!mickey " data-aviso="Copied:"><img class="inicial foto" src="avatares/mickey.webp" alt="" width="40" height="40" loading="lazy"><span><strong>!mickey</strong><small>AI voice</small></span></button></li>
-          <li data-voz="quevedo"><button type="button" class="voz" data-copiar="!quevedo " data-aviso="Copied:"><img class="inicial foto" src="avatares/quevedo.webp" alt="" width="40" height="40" loading="lazy"><span><strong>!quevedo</strong><small>AI voice</small></span></button></li>
-          <li data-voz="saiko"><button type="button" class="voz" data-copiar="!saiko " data-aviso="Copied:"><img class="inicial foto" src="avatares/saiko.webp" alt="" width="40" height="40" loading="lazy"><span><strong>!saiko</strong><small>AI voice</small></span></button></li>
-          <li data-voz="anuel"><button type="button" class="voz" data-copiar="!anuel " data-aviso="Copied:"><img class="inicial foto" src="avatares/anuel.webp" alt="" width="40" height="40" loading="lazy"><span><strong>!anuel</strong><small>AI voice</small></span></button></li>
-          <li data-voz="cobrix"><button type="button" class="voz" data-copiar="!cobrix " data-aviso="Copied:"><img class="inicial foto" src="avatares/cobrix.webp" alt="" width="40" height="40" loading="lazy"><span><strong>!cobrix</strong><small>AI voice</small></span></button></li>
-          <li data-voz="default"><button type="button" class="voz" data-copiar="!default " data-aviso="Copied:"><img class="inicial foto" src="avatares/default.webp" alt="" width="40" height="40" loading="lazy"><span><strong>!default</strong><small>AI voice</small></span></button></li>
-          <li data-voz="jorge"><button type="button" class="voz clasica" data-copiar="!jorge " data-aviso="Copied:"><img class="inicial" src="avatares/jorge.webp" alt="" width="38" height="38"><span><strong>!jorge</strong><small>Loquendo</small></span></button></li>
-          <li data-voz="carlos"><button type="button" class="voz clasica" data-copiar="!carlos " data-aviso="Copied:"><img class="inicial" src="avatares/carlos.webp" alt="" width="38" height="38"><span><strong>!carlos</strong><small>Loquendo</small></span></button></li>
-          <li data-voz="carmen"><button type="button" class="voz clasica" data-copiar="!carmen " data-aviso="Copied:"><img class="inicial" src="avatares/carmen.webp" alt="" width="38" height="38"><span><strong>!carmen</strong><small>Loquendo</small></span></button></li>
-          <li data-voz="diego"><button type="button" class="voz clasica" data-copiar="!diego " data-aviso="Copied:"><img class="inicial" src="avatares/diego.webp" alt="" width="38" height="38"><span><strong>!diego</strong><small>Loquendo</small></span></button></li>
-          <li data-voz="esperanza"><button type="button" class="voz clasica" data-copiar="!esperanza " data-aviso="Copied:"><img class="inicial" src="avatares/esperanza.webp" alt="" width="38" height="38"><span><strong>!esperanza</strong><small>Loquendo</small></span></button></li>
-          <li data-voz="juan"><button type="button" class="voz clasica" data-copiar="!juan " data-aviso="Copied:"><img class="inicial" src="avatares/juan.webp" alt="" width="38" height="38"><span><strong>!juan</strong><small>Loquendo</small></span></button></li>
-          <li data-voz="soledad"><button type="button" class="voz clasica" data-copiar="!soledad " data-aviso="Copied:"><img class="inicial" src="avatares/soledad.webp" alt="" width="38" height="38"><span><strong>!soledad</strong><small>Loquendo</small></span></button></li>
-          <li data-voz="empar"><button type="button" class="voz clasica" data-copiar="!empar " data-aviso="Copied:"><img class="inicial" src="avatares/empar.webp" alt="" width="38" height="38"><span><strong>!empar</strong><small>Loquendo</small></span></button></li>
+          <li data-voz="jacinta"><button type="button" class="voz" data-copiar="!jacinta "><img class="inicial foto" src="avatares/jacinta.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Paisana Jacinta</strong><small>!jacinta</small></span></button></li>
+          <li data-voz="pedro"><button type="button" class="voz" data-copiar="!pedro "><img class="inicial foto" src="avatares/pedro.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Pedro Castillo</strong><small>!pedro</small></span></button></li>
+          <li data-voz="homero"><button type="button" class="voz" data-copiar="!homero "><img class="inicial foto" src="avatares/homero.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Homero Simpson</strong><small>!homero</small></span></button></li>
+          <li data-voz="michael"><button type="button" class="voz" data-copiar="!michael "><img class="inicial foto" src="avatares/michael.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Michael</strong><small>!michael</small></span></button></li>
+          <li data-voz="anub"><button type="button" class="voz" data-copiar="!anub "><img class="inicial foto" src="avatares/anub.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Anubis</strong><small>!anub</small></span></button></li>
+          <li data-voz="cangrejo"><button type="button" class="voz" data-copiar="!cangrejo "><img class="inicial foto" src="avatares/cangrejo.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Don Cangrejo</strong><small>!cangrejo</small></span></button></li>
+          <li data-voz="urraquita"><button type="button" class="voz" data-copiar="!urraquita "><img class="inicial foto" src="avatares/urraquita.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Urraquita</strong><small>!urraquita</small></span></button></li>
+          <li data-voz="tasha"><button type="button" class="voz" data-copiar="!tasha "><img class="inicial foto" src="avatares/tasha.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Tasha</strong><small>!tasha</small></span></button></li>
+          <li data-voz="closs"><button type="button" class="voz" data-copiar="!closs "><img class="inicial foto" src="avatares/closs.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Mariano Closs</strong><small>!closs</small></span></button></li>
+          <li data-voz="messi"><button type="button" class="voz" data-copiar="!messi "><img class="inicial foto" src="avatares/messi.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Lionel Messi</strong><small>!messi</small></span></button></li>
+          <li data-voz="momo"><button type="button" class="voz" data-copiar="!momo "><img class="inicial foto" src="avatares/momo.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Momo</strong><small>!momo</small></span></button></li>
+          <li data-voz="trump"><button type="button" class="voz" data-copiar="!trump "><img class="inicial foto" src="avatares/trump.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Donald Trump</strong><small>!trump</small></span></button></li>
+          <li data-voz="milei"><button type="button" class="voz" data-copiar="!milei "><img class="inicial foto" src="avatares/milei.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Javier Milei</strong><small>!milei</small></span></button></li>
+          <li data-voz="bruno"><button type="button" class="voz" data-copiar="!bruno "><img class="inicial foto" src="avatares/bruno.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Bruno</strong><small>!bruno</small></span></button></li>
+          <li data-voz="neto"><button type="button" class="voz" data-copiar="!neto "><img class="inicial foto" src="avatares/neto.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Neto</strong><small>!neto</small></span></button></li>
+          <li data-voz="tate"><button type="button" class="voz" data-copiar="!tate "><img class="inicial foto" src="avatares/tate.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Andrew Tate</strong><small>!tate</small></span></button></li>
+          <li data-voz="elmo"><button type="button" class="voz" data-copiar="!elmo "><img class="inicial foto" src="avatares/elmo.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Elmo</strong><small>!elmo</small></span></button></li>
+          <li data-voz="mickey"><button type="button" class="voz" data-copiar="!mickey "><img class="inicial foto" src="avatares/mickey.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Mickey Mouse</strong><small>!mickey</small></span></button></li>
+          <li data-voz="quevedo"><button type="button" class="voz" data-copiar="!quevedo "><img class="inicial foto" src="avatares/quevedo.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Quevedo</strong><small>!quevedo</small></span></button></li>
+          <li data-voz="saiko"><button type="button" class="voz" data-copiar="!saiko "><img class="inicial foto" src="avatares/saiko.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Saiko</strong><small>!saiko</small></span></button></li>
+          <li data-voz="anuel"><button type="button" class="voz" data-copiar="!anuel "><img class="inicial foto" src="avatares/anuel.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Anuel AA</strong><small>!anuel</small></span></button></li>
+          <li data-voz="cobrix"><button type="button" class="voz" data-copiar="!cobrix "><img class="inicial foto" src="avatares/cobrix.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Cobrix</strong><small>!cobrix</small></span></button></li>
+          <li data-voz="default"><button type="button" class="voz" data-copiar="!default "><img class="inicial foto" src="avatares/default.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Default</strong><small>!default</small></span></button></li>
+          <li data-voz="dave"><button type="button" class="voz" data-copiar="!dave "><img class="inicial foto" src="avatares/dave.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Dave</strong><small>!dave</small></span></button></li>
+          <li data-voz="clau"><button type="button" class="voz" data-copiar="!clau "><img class="inicial foto" src="avatares/clau.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Clau</strong><small>!clau</small></span></button></li>
+          <li data-voz="joe"><button type="button" class="voz" data-copiar="!joe "><img class="inicial foto" src="avatares/joe.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Joe</strong><small>!joe</small></span></button></li>
+          <li data-voz="kris"><button type="button" class="voz" data-copiar="!kris "><img class="inicial foto" src="avatares/kris.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Kris</strong><small>!kris</small></span></button></li>
+          <li data-voz="jorge"><button type="button" class="voz clasica" data-copiar="!jorge "><img class="inicial" src="avatares/jorge.webp" alt="" width="38" height="38"><span><strong>Jorge (Loquendo)</strong><small>!jorge</small></span></button></li>
+          <li data-voz="carlos"><button type="button" class="voz clasica" data-copiar="!carlos "><img class="inicial" src="avatares/carlos.webp" alt="" width="38" height="38"><span><strong>Carlos (Loquendo)</strong><small>!carlos</small></span></button></li>
+          <li data-voz="carmen"><button type="button" class="voz clasica" data-copiar="!carmen "><img class="inicial" src="avatares/carmen.webp" alt="" width="38" height="38"><span><strong>Carmen (Loquendo)</strong><small>!carmen</small></span></button></li>
+          <li data-voz="diego"><button type="button" class="voz clasica" data-copiar="!diego "><img class="inicial" src="avatares/diego.webp" alt="" width="38" height="38"><span><strong>Diego (Loquendo)</strong><small>!diego</small></span></button></li>
+          <li data-voz="esperanza"><button type="button" class="voz clasica" data-copiar="!esperanza "><img class="inicial" src="avatares/esperanza.webp" alt="" width="38" height="38"><span><strong>Esperanza (Loquendo)</strong><small>!esperanza</small></span></button></li>
+          <li data-voz="juan"><button type="button" class="voz clasica" data-copiar="!juan "><img class="inicial" src="avatares/juan.webp" alt="" width="38" height="38"><span><strong>Juan (Loquendo)</strong><small>!juan</small></span></button></li>
+          <li data-voz="soledad"><button type="button" class="voz clasica" data-copiar="!soledad "><img class="inicial" src="avatares/soledad.webp" alt="" width="38" height="38"><span><strong>Soledad (Loquendo)</strong><small>!soledad</small></span></button></li>
+          <li data-voz="empar"><button type="button" class="voz clasica" data-copiar="!empar "><img class="inicial" src="avatares/empar.webp" alt="" width="38" height="38"><span><strong>Empar (Loquendo)</strong><small>!empar</small></span></button></li>
           </ul>
           <p class="vacio" hidden>No voice has that name.</p>
+          <button type="button" class="ver-todas" data-mas="Show all" data-menos="Show less" aria-expanded="false" hidden></button>
         </div>
-      </div>
-    </div>
-    <div class="banda alterna">
-      <div class="ancho">
-        <h2>Three steps</h2>
-        <p class="sub">No accounts or dashboards to set up.</p>
-        <ol class="pasos">
-        <li><h3>Add the bot</h3><p>Invite it to your Discord server.</p></li>
-        <li><h3>Join a voice channel</h3><p>EcoBot joins by itself when you ask for something.</p></li>
-        <li><h3>Type and listen</h3><p>Use <code>/voice</code> to skip repeating the command.</p></li>
-        </ol>
       </div>
     </div>
     <div class="banda">
       <div class="ancho">
         <h2>Commands</h2>
-        <p class="sub">The utility commands work with ! too. Up to 500 characters per message. The bot leaves when the call is empty.</p>
+        <p class="sub">Type them in Discord. The ones starting with / also work with !.</p>
         <dl class="comandos">
-        <div><dt><strong>Speak</strong><span>Reads the text in that voice.</span></dt><dd><code>!name text</code></dd></div>
-        <div><dt><strong>Help</strong><span>Shows the available voices.</span></dt><dd><code>/help</code></dd></div>
-        <div><dt><strong>Default voice</strong><span>What you type in the call chat is read automatically.</span></dt><dd><code>/voice name</code></dd></div>
-        <div><dt><strong>Remove default voice</strong><span>Go back to using commands.</span></dt><dd><code>/voice off</code></dd></div>
-        <div><dt><strong>Skip</strong><span>Stops the audio that is playing.</span></dt><dd><code>/skip</code></dd></div>
-        <div><dt><strong>Bring the bot</strong><span>From the call chat.</span></dt><dd><code>/join</code></dd></div>
-        <div><dt><strong>Dismiss the bot</strong><span>It leaves the voice channel.</span></dt><dd><code>/leave</code></dd></div>
-        <div><dt><strong>Idle time</strong><span>Make it leave after some time unused (at least 600 s; off: never).</span></dt><dd><code>/idle</code></dd></div>
+          <div><dt><code>!name text</code></dt><dd>Reads the text in that voice</dd></div>
+          <div><dt><code>/voice name</code></dt><dd>Keeps that voice: what you type in the call chat is read automatically</dd></div>
+          <div><dt><code>/voice off</code></dt><dd>Removes the default voice</dd></div>
+          <div><dt><code>/skip</code></dt><dd>Stops the audio that is playing</dd></div>
+          <div><dt><code>/join</code></dt><dd>Brings the bot, from the call chat</dd></div>
+          <div><dt><code>/leave</code></dt><dd>Removes it from the voice channel</dd></div>
+          <div><dt><code>/idle</code></dt><dd>Makes it leave after some time unused (at least 600 s; off: never)</dd></div>
+          <div><dt><code>/help</code></dt><dd>Shows the available voices</dd></div>
         </dl>
       </div>
     </div>

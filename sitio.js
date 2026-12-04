@@ -48,7 +48,8 @@ function playVoiceSample(voz, btn) {
   if (_audio) { _audio.pause(); _audio = null; }
   document.querySelectorAll("[data-voz] [data-copiar]").forEach(
     b => b.classList.remove("sonando"));
-  const src = "muestras/" + voz + ".mp3";
+  // las voces del panel traen su propia direccion; el resto vive en muestras/
+  const src = btn.dataset.muestra || "muestras/" + voz + ".mp3";
   _audio = new Audio(src);
   btn.classList.add("sonando");
   _audio.onended = () => { btn.classList.remove("sonando"); _audio = null; };
@@ -56,29 +57,48 @@ function playVoiceSample(voz, btn) {
   _audio.play().catch(() => { btn.classList.remove("sonando"); _audio = null; });
 }
 
-// Biblioteca de voces: buscador y copiar el comando
+// Biblioteca de voces: buscador y escuchar una muestra
 document.querySelectorAll(".biblioteca").forEach(caja => {
-  const estado = caja.querySelector(".estado");
-  caja.querySelector(".buscar").oninput = e => {
-    const q = e.target.value.trim().toLowerCase().replace(/^!/, "");
-    let visibles = 0;
-    caja.querySelectorAll("[data-voz]").forEach(li => {
-      li.hidden = !li.dataset.voz.includes(q);
-      if (!li.hidden) visibles++;
+  // se ven hasta 5 filas (con cualquier filtro); "Ver todas" muestra el resto
+  const FILAS = 5;
+  // mismos cortes que .voces en estilos.css
+  const angosta = matchMedia("(max-width: 30rem)"), media = matchMedia("(max-width: 60rem)");
+  const buscar = caja.querySelector(".buscar");
+  const mas = caja.querySelector(".ver-todas");
+  let filtro = "todas", todas = false;
+  const pintar = () => {
+    const q = buscar.value.trim().toLowerCase().replace(/^!/, "");
+    const tope = FILAS * (angosta.matches ? 1 : media.matches ? 2 : 4);
+    const voces = [...caja.querySelectorAll("[data-voz]")];
+    let coinciden = 0;
+    voces.forEach(li => {
+      const clasica = li.querySelector(".clasica") !== null;
+      const entra = li.textContent.toLowerCase().includes(q) &&
+        (filtro === "todas" || clasica === (filtro === "clasica"));
+      if (entra) coinciden++;
+      li.hidden = !entra || (!todas && coinciden > tope);
     });
-    caja.querySelector(".vacio").hidden = visibles > 0;
+    caja.querySelector(".vacio").hidden = coinciden > 0;
+    mas.hidden = coinciden <= tope;
+    mas.textContent = todas ? mas.dataset.menos : mas.dataset.mas + " (" + coinciden + ")";
+    mas.setAttribute("aria-expanded", todas);
   };
+  buscar.oninput = pintar;
+  mas.onclick = () => { todas = !todas; pintar(); };
+  caja.querySelectorAll("[data-filtro]").forEach(b => {
+    b.onclick = () => {
+      filtro = b.dataset.filtro;
+      todas = false;
+      caja.querySelectorAll("[data-filtro]").forEach(o => o.setAttribute("aria-pressed", o === b));
+      pintar();
+    };
+  });
+  angosta.onchange = media.onchange = pintar;
+  pintar();
   caja.querySelectorAll("[data-copiar]").forEach(b => {
-    b.onclick = async () => {
+    b.onclick = () => {
       const voz = b.closest("[data-voz]")?.dataset.voz;
       if (voz) playVoiceSample(voz, b);
-      const comando = b.dataset.copiar;
-      try {
-        await navigator.clipboard.writeText(comando);
-        estado.textContent = b.dataset.aviso + " " + comando.trim();
-      } catch (e) {
-        estado.textContent = comando.trim();
-      }
     };
   });
 });
@@ -142,17 +162,120 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   });
 }
 
-// Numero de servidores en vivo (lo publica el propio bot). Si no responde, queda "—".
-async function contarServidores() {
+// Servidores y frases por voz en vivo (los publica el propio bot). Si no responde, queda "—".
+// 999 -> "999", 1000 -> "1K", 5600 -> "5.6K", 5600000 -> "5.6M"
+// se trunca a un decimal: asi 999999 es "999.9K" y no "1000K"
+function abreviar(n) {
+  if (n < 1000) return String(n);
+  const [base, letra] = n < 1e6 ? [1e3, "K"] : [1e6, "M"];
+  return Math.floor(n / (base / 10)) / 10 + letra;
+}
+function mostrarUsos(usos) {
+  document.querySelectorAll("[data-voz]").forEach(li => {
+    const n = usos[li.dataset.voz];
+    if (!Number.isInteger(n)) return;
+    const en = li.closest("[lang]").lang === "en";
+    let marca = li.querySelector(".usos");
+    if (!marca) {
+      marca = document.createElement("span");
+      marca.className = "usos";
+      li.querySelector("button").append(marca);
+    }
+    const unidad = en ? (n === 1 ? "phrase" : "phrases") : (n === 1 ? "frase" : "frases");
+    marca.textContent = (en ? "Uses: " : "Usos: ") + abreviar(n);
+    marca.title = n + " " + unidad;
+    marca.setAttribute("aria-label", marca.title);
+  });
+  // las mas usadas primero; en empate se respeta el orden de la pagina
+  document.querySelectorAll(".biblioteca").forEach(caja => {
+    const lista = caja.querySelector(".voces");
+    const voces = [...lista.children];
+    voces.forEach((li, i) => li.dataset.orden ??= i);
+    voces.sort((x, y) => (usos[y.dataset.voz] || 0) - (usos[x.dataset.voz] || 0) ||
+      x.dataset.orden - y.dataset.orden);
+    lista.append(...voces);
+    caja.querySelector(".buscar").dispatchEvent(new Event("input"));  // repinta las visibles
+  });
+}
+// Voces subidas desde el panel: la web les crea la tarjeta (en los dos idiomas)
+function ponerVocesNuevas(nuevas, base) {
+  const nombres = new Set(nuevas.map(v => v.nombre));
+  document.querySelectorAll("[data-nueva]").forEach(li => {
+    if (!nombres.has(li.dataset.voz)) li.remove();   // se elimino en el panel
+  });
+  document.querySelectorAll(".biblioteca .voces").forEach(lista => {
+    for (const v of nuevas) {
+      if (!/^[a-z0-9_]{2,20}$/.test(v.nombre) || lista.querySelector('[data-voz="' + v.nombre + '"]')) continue;
+      const li = document.createElement("li");
+      li.dataset.voz = v.nombre;
+      li.dataset.nueva = "";
+      const boton = document.createElement("button");
+      boton.type = "button";
+      boton.className = "voz";
+      boton.dataset.copiar = "!" + v.nombre + " ";
+      if (v.muestra) boton.dataset.muestra = new URL(v.muestra, base).href;
+      boton.onclick = () => playVoiceSample(v.nombre, boton);
+      const icono = document.createElement(v.imagen ? "img" : "span");
+      icono.className = v.imagen ? "inicial foto" : "inicial";
+      if (v.imagen) {
+        icono.src = new URL(v.imagen, base).href;
+        icono.alt = "";
+        icono.width = icono.height = 40;
+        icono.loading = "lazy";
+      } else {
+        icono.textContent = v.titulo.slice(0, 1).toUpperCase();
+      }
+      const texto = document.createElement("span");
+      const titulo = document.createElement("strong");
+      const comando = document.createElement("small");
+      titulo.textContent = v.titulo;
+      comando.textContent = "!" + v.nombre;
+      texto.append(titulo, comando);
+      boton.append(icono, texto);
+      li.append(boton);
+      lista.append(li);
+    }
+  });
+  document.querySelectorAll(".biblioteca .buscar").forEach(
+    b => b.dispatchEvent(new Event("input")));
+}
+
+const API = "https://150-136-153-186.sslip.io";
+const LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
+async function pedirEstado(base) {
   try {
-    const r = await fetch("https://150-136-153-186.sslip.io/estado");
-    if (!r.ok) return;
-    const { servidores } = await r.json();
-    if (Number.isInteger(servidores))
-      document.querySelectorAll("[data-servidores]").forEach(e => e.textContent = servidores);
-  } catch (e) {}
+    const r = await fetch(base + "/estado");
+    return r.ok ? await r.json() : null;
+  } catch (e) { return null; }
+}
+async function contarServidores() {
+  const estado = await pedirEstado(API);
+  // en la vista local, las voces nuevas salen del panel de tu PC
+  const local = LOCAL ? await pedirEstado("http://localhost:8791") : null;
+  const base = local ? "http://localhost:8791" : API;
+  const nuevas = (local || estado)?.nuevas;
+  if (Array.isArray(nuevas)) ponerVocesNuevas(nuevas, base);
+  if (!estado) return;
+  const { servidores, usos } = estado;
+  if (usos) mostrarUsos(usos);
+  if (Number.isInteger(servidores))
+    document.querySelectorAll("[data-servidores]").forEach(e => e.textContent = servidores);
 }
 if (document.querySelector("[data-servidores]")) {
   contarServidores();
   setInterval(contarServidores, 60000);
+}
+
+// El boton de arriba pasa a "Panel de control" cuando el bot avisa que existe
+function ponerPanel(url) {
+  for (const a of document.querySelectorAll("a[data-panel]")) {
+    a.href = url;
+    a.querySelector('[lang="es"]').textContent = "Panel de control";
+    a.querySelector('[lang="en"]').textContent = "Dashboard";
+  }
+}
+if (LOCAL) {
+  ponerPanel("http://localhost:8791/panel/");   // el de tu PC (python -m panel.probar_local)
+} else {
+  pedirEstado(API).then(estado => { if (estado?.panel) ponerPanel(API + "/panel/"); });
 }
