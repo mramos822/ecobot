@@ -113,7 +113,6 @@ document.querySelectorAll(".elenco").forEach(elenco => {
     const cara = caras[i];
     caras.forEach(c => c.classList.toggle("elegida", c === cara));
     const nombre = portada.querySelector(".turno");
-    portada.querySelector(".orden b").textContent = cara.dataset.cara;
     descifrar(nombre, cara.dataset.nombre);
   };
   // un instante de interferencia: letras al azar que se van fijando, y los cortes del glitch

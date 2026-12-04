@@ -20,7 +20,7 @@
 <link rel="icon" href="avatar.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icono-180.png">
 <link rel="stylesheet" href="estilos.css">
-<script src="sitio.js?v=2" defer></script>
+<script src="sitio.js?v=3" defer></script>
 </head>
 <body>
 <a class="saltar" href="#contenido"><span lang="es">Saltar al contenido</span><span lang="en">Skip to content</span></a>
@@ -51,7 +51,7 @@
         <div class="titular">
           <p class="sistema"><i aria-hidden="true"></i>EcoBot // en tu llamada</p>
           <h1>Que lo diga <em class="turno" data-texto="Homero">Homero</em></h1>
-          <p class="entradilla">Escribes <code class="orden">!<b>homero</b> hola</code> y EcoBot lo suelta en tu llamada. Gratis para empezar, con más de 30 voces.</p>
+          <p class="entradilla">Escribes <code class="orden">!<b>default</b> hola</code> y EcoBot lo suelta en tu llamada. Gratis para empezar, con más de 30 voces.</p>
           <div class="elenco"><ul><li><button type="button" data-cara="homero" data-nombre="Homero" aria-label="Escuchar a Homero"><img src="avatares/homero.webp" alt="" width="56" height="56"></button></li><li><button type="button" data-cara="milei" data-nombre="Milei" aria-label="Escuchar a Milei"><img src="avatares/milei.webp" alt="" width="56" height="56"></button></li><li><button type="button" data-cara="messi" data-nombre="Messi" aria-label="Escuchar a Messi"><img src="avatares/messi.webp" alt="" width="56" height="56"></button></li><li><button type="button" data-cara="trump" data-nombre="Trump" aria-label="Escuchar a Trump"><img src="avatares/trump.webp" alt="" width="56" height="56"></button></li><li><button type="button" data-cara="jacinta" data-nombre="la Jacinta" aria-label="Escuchar a la Jacinta"><img src="avatares/jacinta.webp" alt="" width="56" height="56"></button></li><li><button type="button" data-cara="cangrejo" data-nombre="Don Cangrejo" aria-label="Escuchar a Don Cangrejo"><img src="avatares/cangrejo.webp" alt="" width="56" height="56"></button></li><li><button type="button" data-cara="elmo" data-nombre="Elmo" aria-label="Escuchar a Elmo"><img src="avatares/elmo.webp" alt="" width="56" height="56"></button></li></ul><p>Toca una cara para escucharla</p></div>
           <div class="acciones">
             <a class="boton grande" href="https://discord.com/oauth2/authorize?client_id=1524567131390218500&amp;scope=bot+applications.commands&amp;permissions=3238976">Añadir a Discord</a>
@@ -82,7 +82,7 @@
           <div class="d-chat">
             <p class="d-titulo"># General</p>
             <div class="mensajes">
-            <div class="msg" data-quien="Ana" data-voz-demo="homero" data-dicho="hola, ¿qué tal?"><span class="av a1 " aria-hidden="true">A</span><div><p class="quien"><b class="c-a1">Ana</b><time>hoy 21:14</time></p><p>!homero hola, ¿qué tal?</p></div></div>
+            <div class="msg" data-quien="Ana" data-voz-demo="default" data-dicho="hola, ¿qué tal?"><span class="av a1 " aria-hidden="true">A</span><div><p class="quien"><b class="c-a1">Ana</b><time>hoy 21:14</time></p><p>!default hola, ¿qué tal?</p></div></div>
             <div class="msg" data-quien="Leo" data-voz-demo="jorge" data-dicho="ya llegué, perdón la demora"><span class="av a2 " aria-hidden="true">L</span><div><p class="quien"><b class="c-a2">Leo</b><time>hoy 21:14</time></p><p>!jorge ya llegué, perdón la demora</p></div></div>
             <div class="msg" data-quien="Sofi"><span class="av a3 " aria-hidden="true">S</span><div><p class="quien"><b class="c-a3">Sofi</b><time>hoy 21:15</time></p><p>!voz pedro</p></div></div>
             <div class="msg" data-quien="EcoBot"><img class="av " src="logo-verde.webp" alt=""><div><p class="quien"><b class="c-bot">EcoBot</b><span class="app">APP</span><time>hoy 21:15</time></p><p>@Sofi listo: todo lo que escribas se leerá con la voz de <strong>pedro</strong>.</p></div></div>
@@ -155,8 +155,10 @@
         <p class="sub">Escríbelos en Discord. Las voces se hablan con ! y los controles van con /.</p>
         <dl class="comandos">
           <div><dt><code>!nombre texto</code></dt><dd>Lee el texto con esa voz</dd></div>
-          <div><dt><code>/voice nombre</code></dt><dd>Deja esa voz fija: lo que escribas en el chat de la llamada se lee solo</dd></div>
-          <div><dt><code>/voice off</code></dt><dd>Quita la voz fija</dd></div>
+          <div><dt><code>/voice nombre</code></dt><dd>Cambia la voz con la que se lee lo que escribes en el chat de la llamada</dd></div>
+          <div><dt><code>/voice off</code></dt><dd>Deja de leer lo que escribes</dd></div>
+          <div><dt><code>/myvoice</code></dt><dd>Qué voz tienes puesta</dd></div>
+          <div><dt><code>/language</code></dt><dd>Idioma en que te contesta el bot</dd></div>
           <div><dt><code>/skip</code></dt><dd>Corta el audio que está sonando</dd></div>
           <div><dt><code>/join</code></dt><dd>Trae el bot, desde el chat de la llamada</dd></div>
           <div><dt><code>/leave</code></dt><dd>Lo saca del canal de voz</dd></div>
@@ -192,7 +194,7 @@
         <div class="titular">
           <p class="sistema"><i aria-hidden="true"></i>EcoBot // in your call</p>
           <h1>Let it be said by <em class="turno" data-texto="Homero">Homero</em></h1>
-          <p class="entradilla">Type <code class="orden">!<b>homero</b> hello</code> and EcoBot says it in your call. Free to start, with 30+ voices.</p>
+          <p class="entradilla">Type <code class="orden">!<b>joe</b> hello</code> and EcoBot says it in your call. Free to start, with 30+ voices.</p>
           <div class="elenco"><ul><li><button type="button" data-cara="homero" data-nombre="Homero" aria-label="Listen to Homero"><img src="avatares/homero.webp" alt="" width="56" height="56"></button></li><li><button type="button" data-cara="milei" data-nombre="Milei" aria-label="Listen to Milei"><img src="avatares/milei.webp" alt="" width="56" height="56"></button></li><li><button type="button" data-cara="messi" data-nombre="Messi" aria-label="Listen to Messi"><img src="avatares/messi.webp" alt="" width="56" height="56"></button></li><li><button type="button" data-cara="trump" data-nombre="Trump" aria-label="Listen to Trump"><img src="avatares/trump.webp" alt="" width="56" height="56"></button></li><li><button type="button" data-cara="jacinta" data-nombre="Jacinta" aria-label="Listen to la Jacinta"><img src="avatares/jacinta.webp" alt="" width="56" height="56"></button></li><li><button type="button" data-cara="cangrejo" data-nombre="Don Cangrejo" aria-label="Listen to Don Cangrejo"><img src="avatares/cangrejo.webp" alt="" width="56" height="56"></button></li><li><button type="button" data-cara="elmo" data-nombre="Elmo" aria-label="Listen to Elmo"><img src="avatares/elmo.webp" alt="" width="56" height="56"></button></li></ul><p>Tap a face to hear it</p></div>
           <div class="acciones">
             <a class="boton grande" href="https://discord.com/oauth2/authorize?client_id=1524567131390218500&amp;scope=bot+applications.commands&amp;permissions=3238976">Add to Discord</a>
@@ -223,7 +225,7 @@
           <div class="d-chat">
             <p class="d-titulo"># General</p>
             <div class="mensajes">
-            <div class="msg" data-quien="Ana" data-voz-demo="homero" data-dicho="hi, how is it going?"><span class="av a1 " aria-hidden="true">A</span><div><p class="quien"><b class="c-a1">Ana</b><time>today 21:14</time></p><p>!homero hi, how is it going?</p></div></div>
+            <div class="msg" data-quien="Ana" data-voz-demo="joe" data-dicho="hi, how is it going?"><span class="av a1 " aria-hidden="true">A</span><div><p class="quien"><b class="c-a1">Ana</b><time>today 21:14</time></p><p>!joe hi, how is it going?</p></div></div>
             <div class="msg" data-quien="Leo" data-voz-demo="jorge" data-dicho="I made it, sorry for the delay"><span class="av a2 " aria-hidden="true">L</span><div><p class="quien"><b class="c-a2">Leo</b><time>today 21:14</time></p><p>!jorge I made it, sorry for the delay</p></div></div>
             <div class="msg" data-quien="Sofi"><span class="av a3 " aria-hidden="true">S</span><div><p class="quien"><b class="c-a3">Sofi</b><time>today 21:15</time></p><p>!voz pedro</p></div></div>
             <div class="msg" data-quien="EcoBot"><img class="av " src="logo-verde.webp" alt=""><div><p class="quien"><b class="c-bot">EcoBot</b><span class="app">APP</span><time>today 21:15</time></p><p>@Sofi listo: todo lo que escribas se leerá con la voz de <strong>pedro</strong>.</p></div></div>
@@ -296,8 +298,10 @@
         <p class="sub">Type them in Discord. Voices are spoken with ! and controls use /.</p>
         <dl class="comandos">
           <div><dt><code>!name text</code></dt><dd>Reads the text in that voice</dd></div>
-          <div><dt><code>/voice name</code></dt><dd>Keeps that voice: what you type in the call chat is read automatically</dd></div>
-          <div><dt><code>/voice off</code></dt><dd>Removes the default voice</dd></div>
+          <div><dt><code>/voice name</code></dt><dd>Changes the voice that reads what you type in the call chat</dd></div>
+          <div><dt><code>/voice off</code></dt><dd>Stops reading what you type</dd></div>
+          <div><dt><code>/myvoice</code></dt><dd>Which voice you have set</dd></div>
+          <div><dt><code>/language</code></dt><dd>The language the bot replies to you in</dd></div>
           <div><dt><code>/skip</code></dt><dd>Stops the audio that is playing</dd></div>
           <div><dt><code>/join</code></dt><dd>Brings the bot, from the call chat</dd></div>
           <div><dt><code>/leave</code></dt><dd>Removes it from the voice channel</dd></div>

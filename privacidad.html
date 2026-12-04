@@ -51,9 +51,9 @@
 <p>Aquí explicamos qué datos usa EcoBot (el bot de Discord, su panel web y esta página), para qué y durante cuánto tiempo.</p>
 <h2>Qué datos procesa el bot</h2>
 <ul>
-<li><strong>Texto de los mensajes:</strong> el de los comandos de voz y, si activaste una voz fija con <code>/voice</code>, lo que escribas en el chat del canal de voz en el que estás. Se usa solo para generar el audio.</li>
+<li><strong>Texto de los mensajes:</strong> el de los comandos de voz y, mientras EcoBot está en tu llamada, lo que escribas en el chat de ese canal de voz, que se lee en voz alta sin necesidad de comandos. Está activado de entrada y lo apagas con <code>/voice off</code>. Se usa solo para generar el audio; no se lee ningún otro canal.</li>
 <li><strong>Archivos adjuntos:</strong> el bot no abre su contenido; solo anuncia que enviaste una imagen, un video u otro archivo.</li>
-<li><strong>Voz fija:</strong> tu ID de usuario de Discord junto con la voz elegida.</li>
+<li><strong>Voz fija:</strong> tu ID de usuario de Discord junto con la voz elegida (o que la apagaste) y el idioma de tus respuestas.</li>
 <li><strong>Servidores:</strong> el ID del servidor, sus ajustes, las voces elegidas y cuántas veces se usa cada voz.</li>
 </ul>
 <p>El bot no graba ni escucha el audio de los canales de voz.</p>
@@ -74,7 +74,7 @@
 <h2>Cuánto tiempo se guardan</h2>
 <ul>
 <li>No guardamos un historial de mensajes, y el audio generado se borra después de reproducirse.</li>
-<li>La voz fija se guarda hasta que la quites con <code>/voice off</code>.</li>
+<li>Tu voz y tu idioma se guardan hasta que los cambies o nos pidas borrarlos.</li>
 <li>Las voces subidas, hasta que se eliminen.</li>
 <li>Los ajustes, el registro del panel y los datos de premium, mientras sean necesarios para dar el servicio o hasta que pidas borrarlos.</li>
 <li>Los datos de pagos, el tiempo que exija la ley.</li>
@@ -95,9 +95,9 @@
 <p>This explains what data EcoBot (the Discord bot, its web dashboard and this site) uses, why and for how long.</p>
 <h2>What data the bot processes</h2>
 <ul>
-<li><strong>Message text:</strong> the text of voice commands and, if you set a fixed voice with <code>/voice</code>, what you type in the chat of the voice channel you are in. It is used only to generate audio.</li>
+<li><strong>Message text:</strong> the text of voice commands and, while EcoBot is in your call, what you type in that voice channel's chat, which is read aloud without any command. It is on by default and you turn it off with <code>/voice off</code>. It is used only to generate audio; no other channel is read.</li>
 <li><strong>Attachments:</strong> the bot does not open them; it only announces that you sent an image, a video or another file.</li>
-<li><strong>Fixed voice:</strong> your Discord user ID together with the chosen voice.</li>
+<li><strong>Fixed voice:</strong> your Discord user ID together with the chosen voice (or that you turned it off) and the language of your replies.</li>
 <li><strong>Servers:</strong> the server ID, its settings, the chosen voices and how many times each voice is used.</li>
 </ul>
 <p>The bot does not record or listen to voice channel audio.</p>
@@ -118,7 +118,7 @@
 <h2>How long data is kept</h2>
 <ul>
 <li>We keep no message history, and generated audio is deleted after it plays.</li>
-<li>Your fixed voice is kept until you remove it with <code>/voice off</code>.</li>
+<li>Your voice and language are kept until you change them or ask us to delete them.</li>
 <li>Uploaded voices, until they are removed.</li>
 <li>Settings, the dashboard log and premium data, as long as needed to provide the service or until you ask us to delete them.</li>
 <li>Payment data, as long as the law requires.</li>
