@@ -10,16 +10,39 @@ function ponerIdioma(l) {
     b => b.setAttribute("aria-pressed", b.dataset.l === l));
 }
 
+// el idioma elegido se guarda en una cookie de todo ecobotvoice.xyz: la web y el
+// panel (panel.ecobotvoice.xyz) leen la misma
+const idiomaCompartido = () => document.cookie.match(/(?:^|; )ecobot_lang=(es|en)(?:;|$)/)?.[1];
+function compartirIdioma(l) {
+  const dominio = /(^|\.)ecobotvoice\.xyz$/.test(location.hostname) ? "; Domain=ecobotvoice.xyz; Secure" : "";
+  document.cookie = `ecobot_lang=${l}; Path=/; Max-Age=31536000; SameSite=Lax${dominio}`;
+}
+// un ?lang= ya cumplido no debe ganarle despues a lo que se elija con el boton
+function quitarLangDeLaDireccion() {
+  const url = new URL(location.href);
+  if (!url.searchParams.has("lang")) return;
+  url.searchParams.delete("lang");
+  history.replaceState(null, "", url);
+}
+
 let guardado;
 try { guardado = localStorage.getItem("lang"); } catch (e) {}
 const pedido = new URLSearchParams(location.search).get("lang");
-ponerIdioma([pedido, guardado].find(v => v === "es" || v === "en")
-  || (navigator.language.startsWith("es") ? "es" : "en"));
+const elegido = [pedido, idiomaCompartido(), guardado].find(v => v === "es" || v === "en");
+if (elegido) compartirIdioma(elegido);
+ponerIdioma(elegido || (navigator.language.startsWith("es") ? "es" : "en"));
+// se cambio en el panel mientras esta pestaña estaba abierta
+document.addEventListener("visibilitychange", () => {
+  const ahora = idiomaCompartido();
+  if (!document.hidden && ahora && ahora !== document.documentElement.lang) ponerIdioma(ahora);
+});
 
 document.querySelectorAll(".idiomas button").forEach(b => {
   b.onclick = () => {
     ponerIdioma(b.dataset.l);
     try { localStorage.setItem("lang", b.dataset.l); } catch (e) {}
+    compartirIdioma(b.dataset.l);
+    quitarLangDeLaDireccion();
   };
 });
 
