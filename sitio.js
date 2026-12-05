@@ -339,6 +339,10 @@ async function pedirEstado(base) {
 async function contarServidores() {
   const estado = await pedirEstado(API);
   if (Array.isArray(estado?.nuevas)) ponerVocesNuevas(estado.nuevas, API);
+  // las que se retiraron del catalogo no se muestran
+  for (const voz of Array.isArray(estado?.retiradas) ? estado.retiradas : []) {
+    if (/^[a-z0-9_]{2,20}$/.test(voz)) document.querySelectorAll('[data-voz="' + voz + '"]').forEach((li) => li.remove());
+  }
   if (!estado) return;
   const { servidores, usos } = estado;
   if (usos) mostrarUsos(usos);
