@@ -59,16 +59,16 @@ function playVoiceSample(voz, btn) {
 
 // Biblioteca de voces: buscador y escuchar una muestra
 document.querySelectorAll(".biblioteca").forEach(caja => {
-  // se ven hasta 5 filas (con cualquier filtro); "Ver todas" muestra el resto
-  const FILAS = 5;
-  // mismos cortes que .voces en estilos.css
-  const angosta = matchMedia("(max-width: 30rem)"), media = matchMedia("(max-width: 60rem)");
+  // de 10 en 10, para que un catalogo enorme no se pinte de golpe. En pantalla
+  // ancha (4 columnas, mismo corte que .voces en estilos.css) se empieza con 20
+  const PASO = 10;
+  const media = matchMedia("(max-width: 60rem)");
   const buscar = caja.querySelector(".buscar");
   const mas = caja.querySelector(".ver-todas");
-  let filtro = "todas", todas = false;
+  let filtro = "todas", extra = 0;   // voces pedidas ademas de las primeras
   const pintar = () => {
     const q = buscar.value.trim().toLowerCase().replace(/^!/, "");
-    const tope = FILAS * (angosta.matches ? 1 : media.matches ? 2 : 4);
+    const primeras = media.matches ? PASO : 2 * PASO, tope = primeras + extra;
     const voces = [...caja.querySelectorAll("[data-voz]")];
     let coinciden = 0;
     voces.forEach(li => {
@@ -76,24 +76,31 @@ document.querySelectorAll(".biblioteca").forEach(caja => {
       const entra = li.textContent.toLowerCase().includes(q) &&
         (filtro === "todas" || clasica === (filtro === "clasica"));
       if (entra) coinciden++;
-      li.hidden = !entra || (!todas && coinciden > tope);
+      li.hidden = !entra || coinciden > tope;
     });
     caja.querySelector(".vacio").hidden = coinciden > 0;
-    mas.hidden = coinciden <= tope;
-    mas.textContent = todas ? mas.dataset.menos : mas.dataset.mas + " (" + coinciden + ")";
-    mas.setAttribute("aria-expanded", todas);
+    const faltan = Math.max(0, coinciden - tope);
+    mas.hidden = coinciden <= primeras;
+    mas.textContent = faltan ? mas.dataset.mas.replace("{}", Math.min(PASO, faltan)) : mas.dataset.menos;
+    mas.setAttribute("aria-expanded", extra > 0);
   };
-  buscar.oninput = pintar;
-  mas.onclick = () => { todas = !todas; pintar(); };
+  // solo lo que escribe la persona vuelve al principio (los usos repintan con el mismo evento)
+  buscar.oninput = e => { if (e.isTrusted) extra = 0; pintar(); };
+  mas.onclick = () => {
+    const quedan = mas.textContent !== mas.dataset.menos;
+    extra = quedan ? extra + PASO : 0;
+    pintar();
+    if (!quedan) caja.scrollIntoView({ block: "start" });   // "Ver menos": volver arriba
+  };
   caja.querySelectorAll("[data-filtro]").forEach(b => {
     b.onclick = () => {
       filtro = b.dataset.filtro;
-      todas = false;
+      extra = 0;
       caja.querySelectorAll("[data-filtro]").forEach(o => o.setAttribute("aria-pressed", o === b));
       pintar();
     };
   });
-  angosta.onchange = media.onchange = pintar;
+  media.onchange = pintar;
   pintar();
   caja.querySelectorAll("[data-copiar]").forEach(b => {
     b.onclick = () => {
