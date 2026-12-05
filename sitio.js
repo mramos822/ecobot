@@ -67,12 +67,15 @@ document.querySelectorAll("form").forEach(f => {
 
 // Audio preview: click a voice card to hear a sample
 let _audio = null;
+const SOLO_INGLES = ["joe", "kris", "trump"];
 function playVoiceSample(voz, btn) {
   if (_audio) { _audio.pause(); _audio = null; }
   document.querySelectorAll("[data-voz] [data-copiar]").forEach(
     b => b.classList.remove("sonando"));
   // las voces del panel traen su propia direccion; el resto vive en muestras/
-  const src = btn.dataset.muestra || "muestras/" + voz + ".mp3";
+  // en español, la muestra en español (las voces que hablan ingles no tienen otra)
+  const enEspanol = document.documentElement.lang === "es" && !SOLO_INGLES.includes(voz);
+  const src = btn.dataset.muestra || "muestras/" + (enEspanol ? "es/" : "") + voz + ".mp3";
   _audio = new Audio(src);
   btn.classList.add("sonando");
   _audio.onended = () => { btn.classList.remove("sonando"); _audio = null; };
