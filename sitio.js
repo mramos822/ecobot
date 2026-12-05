@@ -75,7 +75,8 @@ function playVoiceSample(voz, btn) {
   // las voces del panel traen su propia direccion; el resto vive en muestras/
   // en español, la muestra en español (las voces que hablan ingles no tienen otra)
   const enEspanol = document.documentElement.lang === "es" && !SOLO_INGLES.includes(voz);
-  const src = btn.dataset.muestra || "muestras/" + (enEspanol ? "es/" : "") + voz + ".mp3";
+  const delPanel = (document.documentElement.lang !== "es" && btn.dataset.muestraEn) || btn.dataset.muestra;
+  const src = delPanel || "muestras/" + (enEspanol ? "es/" : "") + voz + ".mp3";
   _audio = new Audio(src);
   btn.classList.add("sonando");
   _audio.onended = () => { btn.classList.remove("sonando"); _audio = null; };
@@ -303,6 +304,7 @@ function ponerVocesNuevas(nuevas, base) {
       boton.className = "voz";
       boton.dataset.copiar = "!" + v.nombre + " ";
       if (v.muestra) boton.dataset.muestra = new URL(v.muestra, base).href;
+      if (v.muestra_en) boton.dataset.muestraEn = new URL(v.muestra_en, base).href;
       boton.onclick = () => playVoiceSample(v.nombre, boton);
       const icono = document.createElement(v.imagen ? "img" : "span");
       icono.className = v.imagen ? "inicial foto" : "inicial";
