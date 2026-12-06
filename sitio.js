@@ -356,15 +356,6 @@ if (document.querySelector("[data-servidores]")) {
   setInterval(contarServidores, 60000);
 }
 
-// El boton de arriba pasa a "Panel de control" cuando el bot avisa que existe
-function ponerPanel(url) {
-  for (const a of document.querySelectorAll("a[data-panel]")) {
-    a.href = url;
-    a.querySelector('[lang="es"]').textContent = "Panel de control";
-    a.querySelector('[lang="en"]').textContent = "Dashboard";
-  }
-}
-pedirEstado(API).then(estado => { if (estado?.panel) ponerPanel("https://panel.ecobotvoice.xyz/panel/"); });
 // Las fotos no se arrastran (tampoco el enlace que las envuelve).
 document.addEventListener("dragstart", (e) => {
   if (e.target.closest?.("img, svg") || e.target.querySelector?.("img, svg")) e.preventDefault();
