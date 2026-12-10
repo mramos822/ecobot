@@ -341,6 +341,14 @@ async function pedirEstado(base) {
 async function contarServidores() {
   const estado = await pedirEstado(API);
   if (Array.isArray(estado?.nuevas)) ponerVocesNuevas(estado.nuevas, API);
+  // voces de fabrica con otra foto puesta desde el panel
+  for (const [voz, version] of Object.entries(estado?.fotos || {})) {
+    if (!/^[a-z0-9_]{2,20}$/.test(voz) || !Number.isInteger(version)) continue;
+    const nueva = API + "/estado/imagen/" + voz + ".webp?v=" + version;
+    document.querySelectorAll('[data-voz="' + voz + '"] img.foto, [data-cara="' + voz + '"] img').forEach((img) => {
+      if (img.src !== nueva) img.src = nueva;
+    });
+  }
   // las que se retiraron del catalogo no se muestran
   for (const voz of Array.isArray(estado?.retiradas) ? estado.retiradas : []) {
     if (/^[a-z0-9_]{2,20}$/.test(voz)) document.querySelectorAll('[data-voz="' + voz + '"]').forEach((li) => li.remove());
