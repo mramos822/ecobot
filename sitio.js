@@ -349,6 +349,12 @@ async function contarServidores() {
       if (img.src !== nueva) img.src = nueva;
     });
   }
+  // y las que tienen otro nombre
+  for (const [voz, nombre] of Object.entries(estado?.titulos || {})) {
+    if (!/^[a-z0-9_]{2,20}$/.test(voz)) continue;
+    document.querySelectorAll('[data-voz="' + voz + '"] strong').forEach((e) => { e.textContent = nombre; });
+    document.querySelectorAll('[data-cara="' + voz + '"]').forEach((e) => { e.dataset.nombre = nombre; });
+  }
   // las que se retiraron del catalogo no se muestran
   for (const voz of Array.isArray(estado?.retiradas) ? estado.retiradas : []) {
     if (/^[a-z0-9_]{2,20}$/.test(voz)) document.querySelectorAll('[data-voz="' + voz + '"]').forEach((li) => li.remove());
